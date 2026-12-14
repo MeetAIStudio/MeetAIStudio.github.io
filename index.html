@@ -139,14 +139,22 @@
     }
 
     @media (max-width: 767px) {
-      body { background: #F6F4F0; }
-      body > header { position: relative; background: #fff; border-bottom: 1px solid #ddd; }
-      body > header > div { height: auto; min-height: 88px; padding: 16px 20px; gap: 12px; flex-wrap: wrap; }
-      body > header .brand-medallion { display: none; }
-      body > header .group { gap: 0; }
-      body > header .group span:first-child { font-size: 20px; }
-      body > header .group span:last-child { font-size: 13px; line-height: 1.6; }
-      body > header > div > a:last-child { padding: 12px 16px; font-size: 16px; min-height: 48px; }
+      body { background: #fff; display: flex; flex-direction: column; }
+      #site-header { order: 0; }
+      #work { order: 1; flex: 0 0 auto; scroll-margin-top: 24px; }
+      #work > div > div:first-child { position: relative; margin-top: 0; padding-top: 0; }
+      #work-title { display: block; font-size: 30px; line-height: 1.5; margin: 0 0 16px; }
+      #deck-scroll-section { order: 2; }
+      #architecture { order: 3; }
+      #contact { order: 4; }
+      body > footer { order: 5; }
+      #site-header { position: static; inset: auto; flex: 0 0 auto; background: #fff; border-bottom: 1px solid #ddd; }
+      #site-header > div { height: auto; min-height: 88px; padding: 16px 20px; gap: 12px; flex-wrap: wrap; }
+      #site-header .brand-medallion { display: none; }
+      #site-header .group { gap: 0; }
+      #site-header .group span:first-child { font-size: 20px; }
+      #site-header .group span:last-child { font-size: 13px; line-height: 1.6; }
+      #site-header > div > a:last-child { padding: 12px 16px; font-size: 16px; min-height: 48px; border-radius: 4px; box-shadow: none; border-color: #1B2D4F; }
       #deck-scroll-section { height: auto; }
       #deck-scroll-section > div { position: relative; height: auto; overflow: visible; padding: 32px 20px 40px; gap: 24px; }
       #hero-editorial-footer, #corner-deco-cards, #bg-watermark,
@@ -159,18 +167,35 @@
       #expanded-editorial-header h2 span:first-child { font-size: inherit; }
       #expanded-editorial-header h2 span:last-child { display: none; }
       #expanded-editorial-header p { font-size: 18px; line-height: 1.8; max-width: none; }
-      #deck-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; flex: none; }
-      .service-card { position: relative; width: 100% !important; height: auto !important; left: auto !important; top: auto !important; transform: none !important; box-shadow: none !important; background: #fff; border: 1px solid #dce0e5; border-radius: 16px; backdrop-filter: none; will-change: auto; text-align: left; color: #151821; }
-      .service-card > div { height: auto; padding: 24px; }
+      #deck-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; flex: none; }
+      .service-card { position: relative; width: 100% !important; height: auto !important; left: auto !important; top: auto !important; transform: none !important; box-shadow: none !important; background: #fff; border: 0; border-top: 1px solid #dce0e5; border-radius: 0; backdrop-filter: none; will-change: auto; text-align: left; color: #151821; }
+      .service-card > div { height: auto; padding: 28px 0; }
       .service-art, .service-number { display: none; }
       .service-copy { max-width: 100%; }
       .service-card h3 { font-size: 22px; line-height: 1.5; white-space: normal; margin-bottom: 12px; }
       .service-card .card-desc { font-size: 18px; line-height: 1.85; color: #484e59; }
       .service-card .service-action-row { flex-shrink: 0; margin-top: 20px; }
-      .service-card .service-action { display: inline-flex; width: auto; height: auto; min-width: 0; min-height: 48px; padding: 10px 18px; border-radius: 8px; background: #1B2D4F; box-shadow: none; font-size: 18px; line-height: 1.5; gap: 12px; white-space: nowrap; flex-shrink: 0; }
+      .service-card .service-action { display: inline-flex; width: auto; height: auto; min-width: 0; min-height: 48px; padding: 10px 0; border-radius: 0; background: transparent; color: #1B2D4F; box-shadow: none; font-size: 18px; line-height: 1.5; gap: 12px; white-space: nowrap; flex-shrink: 0; }
       .service-card .service-action > span { flex-shrink: 0; }
       .service-action-label { display: inline; }
-      #architecture, #work, #contact { padding-top: 48px; padding-bottom: 48px; }
+      #architecture, #work, #contact { padding-top: 48px; padding-bottom: 48px; background: #fff; }
+      #work > div > .grid { gap: 40px; }
+      #work article { border: 0; border-bottom: 1px solid #dce0e5; border-radius: 0; padding-bottom: 28px; }
+      #work article > a:first-child { padding: 0; aspect-ratio: auto; background: transparent; }
+      #work article > a:first-child img { height: auto; max-height: 300px; object-fit: contain; }
+      #work article > div { padding: 20px 0 0; }
+      #work article > div > div:first-child span { padding: 0; background: transparent; border-radius: 0; font-size: 14px; color: #555; }
+      #work article > div > div:first-child { gap: 16px; }
+      #architecture .grid { gap: 0; }
+      #architecture .grid > div { padding: 24px 0; border-radius: 0; background: transparent; border-bottom: 1px solid #dce0e5; }
+      #architecture .grid > div > span { display: none; }
+      #contact > div > div { padding: 0; border-radius: 0; box-shadow: none; background: transparent; }
+      #contact > div > div > div:first-child > div:last-child { display: none; }
+      #contact h2 { font-size: 26px; line-height: 1.6; }
+      #contact-email { border-radius: 4px; background: #1B2D4F; }
+      body > footer { padding: 28px 0; }
+      body > footer > div { align-items: flex-start; font-size: 14px; line-height: 1.8; }
+
       #architecture p, #work p { font-size: 18px; line-height: 1.85; color: #484e59; }
       #architecture h3, #work h3 { font-size: 22px; line-height: 1.5; }
       #work article a.text-sm, #work article .mt-auto a { display: inline-flex; align-items: center; min-height: 48px; font-size: 17px; }
@@ -190,7 +215,7 @@
   <!-- =====================================================================
        頂部導覽列：統一字體、純中文選單、左側圓形 Himydream studio 徽章
   ====================================================================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 pointer-events-none">
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 pointer-events-none">
     <div class="max-w-7xl mx-auto px-5 sm:px-10 h-24 flex items-center justify-between">
 
       <!-- 左上角：圓形 LOGO ICON + Himydream studio -->
@@ -1004,7 +1029,7 @@
 
     function renderLoop() {
       if (window.matchMedia('(max-width: 767px)').matches) {
-        document.body.style.backgroundColor = '#F6F4F0';
+        document.body.style.backgroundColor = '#ffffff';
         requestAnimationFrame(renderLoop);
         return;
       }
