@@ -1674,8 +1674,8 @@
       },
       {
         num: '02',
-        title: '虛擬包打包上架',
-        desc: '支援網頁封裝原生外殼、獨立識別配置與環境隔離處理，快速產出多渠道版本並協助雙平台上架。',
+        title: '大陸市場虛擬包打包上架',
+        desc: '因應大陸市場 Android 應用商店嚴格的上架審核，提供 APK 內封裝 APK 的虛擬包方案，整合應用封裝、渠道版本配置與上架流程協助，支援企業拓展大陸市場。',
         expandedTint: 'expanded-tint-02',
         arrowGrad: 'arrow-grad-02',
         expandedArtHTML: `
@@ -1712,8 +1712,8 @@
       },
       {
         num: '03',
-        title: '官網建置與後台系統',
-        desc: '打造品牌形象官網與客製系統網站，具備全裝置自適應版面、搜尋優化與多角色權限管理後台。',
+        title: 'SEO建置頂級官網',
+        desc: '打造兼具品牌質感與 SEO 搜尋優化的企業官網，整合手機友善設計、網站速度優化與內容管理後台，讓客戶更容易搜尋到您、了解服務並主動洽詢。',
         expandedTint: 'expanded-tint-03',
         arrowGrad: 'arrow-grad-03',
         expandedArtHTML: `
@@ -1746,8 +1746,8 @@
       },
       {
         num: '04',
-        title: '人工智慧管理系統',
-        desc: '整合企業私有知識庫檢索、智能客服分流與自動化審批流程，無縫串接現有營運資料庫。',
+        title: 'AI Agent LLM 調教系統',
+        desc: '結合 RAG 企業知識庫檢索、LLM 調教與 AI Agent 自動化流程，打造專屬 SaaS 應用，支援智能客服、文件問答與營運系統串接，協助團隊提升工作效率。',
         expandedTint: 'expanded-tint-04',
         arrowGrad: 'arrow-grad-04',
         expandedArtHTML: `
@@ -1775,8 +1775,8 @@
       },
       {
         num: '05',
-        title: '虛擬機打包與資安維運',
-        desc: '將完整系統與後台封裝為標準虛擬機映像檔，支援私有雲一鍵還原、防火牆加固與定期備份監控。',
+        title: 'AWS GCP 雲端架設官網',
+        desc: '運用 AWS、GCP 雲端平台部署企業官網與後台系統，整合網域設定、SSL 憑證、雲端資料庫與自動備份，提供資安防護、運作監控及彈性擴充，讓網站穩定營運。',
         expandedTint: 'expanded-tint-05',
         arrowGrad: 'arrow-grad-05',
         expandedArtHTML: `
@@ -1824,7 +1824,7 @@
             <div class="absolute right-0 bottom-0 w-[62%] h-[92%] pointer-events-none transition-transform duration-500 group-hover:scale-105">
               ${srv.expandedArtHTML}
             </div>
-            <div class="relative z-10 max-w-[66%]">
+            <div class="relative z-10 max-w-[85%]">
               <span class="text-xs font-bold text-slateText block mb-2.5">${srv.num}</span>
               <h3 class="text-lg sm:text-xl font-extrabold text-ink tracking-tight whitespace-nowrap mb-2.5">
                 ${srv.title}
@@ -1935,7 +1935,6 @@
         const vh = window.innerHeight;
         const cx = stageRect.width / 2;
         const cy = stageRect.height / 2;
-
         cards.forEach((card, i) => {
           // 初始狀態（截圖 9.54.28）：五張卡片在畫面中央疊成一把扇形卡片組，中間卡片 03 置頂
           let stackW, stackH, stackX, stackY, stackRZ, stackRX, stackRY, stackScale;
