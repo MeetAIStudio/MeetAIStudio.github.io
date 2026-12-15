@@ -1,41 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="scroll-smooth">
+
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KGHDD2DL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
   <meta charset="UTF-8" />
-  <meta name="google-site-verification" content="GnBC3uXYUa4HOcRoWSdj_Te6QJAuyRSygNPG8lG79xc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Himydream studio — 系統工程、應用程式封裝與人工智慧管理系統</title>
-  <meta name="description" content="Himydream studio 提供 App 客製開發、品牌官網與後台建置、AI 管理系統及系統維運，協助企業將想法落地為好用的數位產品。歡迎來信討論您的專案需求。" />
-  <link rel="icon" href="./assets/images/favicon.ico" sizes="16x16 32x32 48x48" />
-  <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png" />
-  <link rel="canonical" href="https://meetaistudio.github.io/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="zh_TW" />
-  <meta property="og:site_name" content="Himydream studio" />
-  <meta property="og:title" content="Himydream studio｜App 開發・品牌網站・AI 管理系統" />
-  <meta property="og:description" content="協助企業將想法落地為好用的數位產品。提供 App 客製開發、品牌官網與後台建置、AI 管理系統及系統維運，歡迎來信討論專案需求。" />
-  <meta property="og:url" content="https://meetaistudio.github.io/" />
-  <meta property="og:image" content="https://meetaistudio.github.io/assets/images/social-preview.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:alt" content="Himydream studio，提供 App 開發、品牌網站與 AI 管理系統" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Himydream studio｜App 開發・品牌網站・AI 管理系統" />
-  <meta name="twitter:description" content="App 客製開發、品牌官網與後台建置、AI 管理系統及系統維運，協助企業打造好用的數位產品。" />
-  <meta name="twitter:image" content="https://meetaistudio.github.io/assets/images/social-preview.jpg" />
   <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 全站統一使用現代無襯線字體：Plus Jakarta Sans + Noto Sans TC（移除所有花體與襯線混排） -->
+  <!-- 全站統一使用現代無襯線字體：Plus Jakarta Sans + Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <!-- 載入 Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -68,6 +45,19 @@
       transition: background-color 0.25s linear;
     }
 
+    /* 細膩建築輔助線 */
+    .subtle-grid {
+      background-image:
+        linear-gradient(to right, rgba(21, 24, 33, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(21, 24, 33, 0.03) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    /* 首屏 3D 透視舞台 */
+    .deck-stage-3d {
+      perspective: 1800px;
+    }
+
     /* 卡片本體：半透明磨砂玻璃質感、完全無白邊、柔和圓角 */
     .service-card {
       position: absolute;
@@ -81,34 +71,107 @@
       cursor: pointer;
     }
 
-    /* 保留原滿意配色並升級為半透明玻璃透光效果（堆疊時可隱約透出下層色彩） */
+    /* 首屏五張半透明玻璃透光效果 */
     .expanded-tint-01 {
       background: radial-gradient(circle at 88% 18%, rgba(199, 227, 255, 0.72) 0%, rgba(235, 244, 255, 0.62) 42%, rgba(255, 255, 255, 0.56) 78%);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75);
     }
+
     .expanded-tint-02 {
       background: radial-gradient(circle at 68% 42%, rgba(229, 184, 244, 0.72) 0%, rgba(247, 198, 217, 0.64) 42%, rgba(253, 226, 207, 0.58) 74%, rgba(255, 255, 255, 0.54) 100%);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75);
     }
+
     .expanded-tint-03 {
       background: radial-gradient(circle at 82% 72%, rgba(230, 220, 255, 0.72) 0%, rgba(251, 228, 236, 0.62) 45%, rgba(255, 255, 255, 0.56) 82%);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75);
     }
+
     .expanded-tint-04 {
       background: radial-gradient(circle at 85% 24%, rgba(203, 230, 255, 0.72) 0%, rgba(232, 244, 255, 0.62) 48%, rgba(255, 255, 255, 0.56) 85%);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75);
     }
+
     .expanded-tint-05 {
       background: radial-gradient(circle at 82% 78%, rgba(201, 238, 216, 0.72) 0%, rgba(233, 248, 239, 0.62) 48%, rgba(255, 255, 255, 0.56) 84%);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75);
     }
 
     /* 漸層箭頭按鈕樣式 */
-    .arrow-grad-01 { background: linear-gradient(135deg, #3B82F6 0%, #38BDF8 100%); }
-    .arrow-grad-02 { background: linear-gradient(135deg, #C084FC 0%, #FB7185 100%); }
-    .arrow-grad-03 { background: linear-gradient(135deg, #818CF8 0%, #F472B6 100%); }
-    .arrow-grad-04 { background: linear-gradient(135deg, #0284C7 0%, #60A5FA 100%); }
-    .arrow-grad-05 { background: linear-gradient(135deg, #10B981 0%, #34D399 100%); }
+    .arrow-grad-01 {
+      background: linear-gradient(135deg, #3B82F6 0%, #38BDF8 100%);
+    }
+
+    .arrow-grad-02 {
+      background: linear-gradient(135deg, #C084FC 0%, #FB7185 100%);
+    }
+
+    .arrow-grad-03 {
+      background: linear-gradient(135deg, #818CF8 0%, #F472B6 100%);
+    }
+
+    .arrow-grad-04 {
+      background: linear-gradient(135deg, #0284C7 0%, #60A5FA 100%);
+    }
+
+    .arrow-grad-05 {
+      background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+    }
+
+    /* 服務項目六大漸層動態互動卡片 */
+    .arch-card {
+      position: relative;
+      border-radius: 24px;
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 16px 36px -14px rgba(21, 24, 33, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .arch-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.85) 0%, transparent 65%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .arch-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 26px 48px -14px rgba(27, 45, 79, 0.16), inset 0 1px 2px rgba(255, 255, 255, 1);
+    }
+
+    .arch-card:hover::before {
+      opacity: 1;
+    }
+
+    .arch-theme-blue {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(235, 245, 255, 0.88) 55%, rgba(214, 234, 255, 0.92) 100%);
+    }
+
+    .arch-theme-coral {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 241, 242, 0.88) 55%, rgba(254, 226, 226, 0.90) 100%);
+    }
+
+    .arch-theme-indigo {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 242, 255, 0.88) 55%, rgba(252, 231, 243, 0.90) 100%);
+    }
+
+    .arch-theme-cyan {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 254, 255, 0.88) 55%, rgba(207, 250, 254, 0.92) 100%);
+    }
+
+    .arch-theme-amber {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 251, 235, 0.88) 55%, rgba(254, 243, 199, 0.92) 100%);
+    }
+
+    .arch-theme-mint {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 253, 245, 0.88) 55%, rgba(209, 250, 229, 0.92) 100%);
+    }
 
     /* 滾動淡入 */
     .reveal-up {
@@ -116,122 +179,72 @@
       transform: translateY(20px);
       transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .reveal-up.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
     @keyframes gentleBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(5px); }
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(5px);
+      }
     }
+
     .animate-bob {
       animation: gentleBob 2.2s ease-in-out infinite;
     }
 
     @keyframes slowSpinFloat {
-      0% { transform: rotate(0deg) translateY(0px); }
-      50% { transform: rotate(180deg) translateY(-8px); }
-      100% { transform: rotate(360deg) translateY(0px); }
+      0% {
+        transform: rotate(0deg) translateY(0px);
+      }
+
+      50% {
+        transform: rotate(180deg) translateY(-8px);
+      }
+
+      100% {
+        transform: rotate(360deg) translateY(0px);
+      }
     }
+
     .animate-spin-acorn {
       animation: slowSpinFloat 16s linear infinite;
     }
-
-    @media (max-width: 767px) {
-      body { background: #fff; display: flex; flex-direction: column; }
-      #site-header { order: 0; }
-      #work { order: 1; flex: 0 0 auto; scroll-margin-top: 24px; }
-      #work > div > div:first-child { position: relative; margin-top: 0; padding-top: 0; }
-      #work-title { display: block; font-size: 30px; line-height: 1.5; margin: 0 0 16px; }
-      #deck-scroll-section { order: 2; }
-      #architecture { order: 3; }
-      #contact { order: 4; }
-      body > footer { order: 5; }
-      #site-header { position: static; inset: auto; flex: 0 0 auto; background: #fff; border-bottom: 1px solid #ddd; }
-      #site-header > div { height: auto; min-height: 88px; padding: 16px 20px; gap: 12px; flex-wrap: wrap; }
-      #site-header .brand-medallion { display: none; }
-      #site-header .group { gap: 0; }
-      #site-header .group span:first-child { font-size: 20px; }
-      #site-header .group span:last-child { font-size: 13px; line-height: 1.6; }
-      #site-header > div > a:last-child { padding: 12px 16px; font-size: 16px; min-height: 48px; border-radius: 4px; box-shadow: none; border-color: #1B2D4F; }
-      #deck-scroll-section { height: auto; }
-      #deck-scroll-section > div { position: relative; height: auto; overflow: visible; padding: 32px 20px 40px; gap: 24px; }
-      #hero-editorial-footer, #corner-deco-cards, #bg-watermark,
-      #deck-scroll-section > div > div:last-child { display: none; }
-      #expanded-editorial-header { position: static; order: -1; opacity: 1 !important; transform: none !important; }
-      #expanded-editorial-header > div { padding: 0; gap: 16px; }
-      #expanded-editorial-header span:first-child { font-size: 16px; }
-      #expanded-editorial-header h2 { font-size: 30px; line-height: 1.5; }
-      #expanded-editorial-header h2 span { display: block; margin-left: 0; }
-      #expanded-editorial-header h2 span:first-child { font-size: inherit; }
-      #expanded-editorial-header h2 span:last-child { display: none; }
-      #expanded-editorial-header p { font-size: 18px; line-height: 1.8; max-width: none; }
-      #deck-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; flex: none; }
-      .service-card { position: relative; width: 100% !important; height: auto !important; left: auto !important; top: auto !important; transform: none !important; box-shadow: none !important; background: #fff; border: 0; border-top: 1px solid #dce0e5; border-radius: 0; backdrop-filter: none; will-change: auto; text-align: left; color: #151821; }
-      .service-card > div { height: auto; padding: 28px 0; }
-      .service-art, .service-number { display: none; }
-      .service-copy { max-width: 100%; }
-      .service-card h3 { font-size: 22px; line-height: 1.5; white-space: normal; margin-bottom: 12px; }
-      .service-card .card-desc { font-size: 18px; line-height: 1.85; color: #484e59; }
-      .service-card .service-action-row { flex-shrink: 0; margin-top: 20px; }
-      .service-card .service-action { display: inline-flex; width: auto; height: auto; min-width: 0; min-height: 48px; padding: 10px 0; border-radius: 0; background: transparent; color: #1B2D4F; box-shadow: none; font-size: 18px; line-height: 1.5; gap: 12px; white-space: nowrap; flex-shrink: 0; }
-      .service-card .service-action > span { flex-shrink: 0; }
-      .service-action-label { display: inline; }
-      #architecture, #work, #contact { padding-top: 48px; padding-bottom: 48px; background: #fff; }
-      #work > div > .grid { gap: 40px; }
-      #work article { border: 0; border-bottom: 1px solid #dce0e5; border-radius: 0; padding-bottom: 28px; }
-      #work article > a:first-child { padding: 0; aspect-ratio: auto; background: transparent; }
-      #work article > a:first-child img { height: auto; max-height: 300px; object-fit: contain; }
-      #work article > div { padding: 20px 0 0; }
-      #work article > div > div:first-child span { padding: 0; background: transparent; border-radius: 0; font-size: 14px; color: #555; }
-      #work article > div > div:first-child { gap: 16px; }
-      #architecture .grid { gap: 0; }
-      #architecture .grid > div { padding: 24px 0; border-radius: 0; background: transparent; border-bottom: 1px solid #dce0e5; }
-      #architecture .grid > div > span { display: none; }
-      #contact > div > div { padding: 0; border-radius: 0; box-shadow: none; background: transparent; }
-      #contact > div > div > div:first-child > div:last-child { display: none; }
-      #contact h2 { font-size: 26px; line-height: 1.6; }
-      #contact-email { border-radius: 4px; background: #1B2D4F; }
-      body > footer { padding: 28px 0; }
-      body > footer > div { align-items: flex-start; font-size: 14px; line-height: 1.8; }
-
-      #architecture p, #work p { font-size: 18px; line-height: 1.85; color: #484e59; }
-      #architecture h3, #work h3 { font-size: 22px; line-height: 1.5; }
-      #work article a.text-sm, #work article .mt-auto a { display: inline-flex; align-items: center; min-height: 48px; font-size: 17px; }
-      #contact-email { min-height: 56px; font-size: 18px; }
-      #contact .break-all { font-size: 16px; }
-      .reveal-up { opacity: 1; transform: none; }
-      button:focus-visible, a:focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
-    }
-    .service-action-label { display: none; }
-    @media (max-width: 767px) {
-      .service-action-label { display: inline; }
-    }
   </style>
 </head>
+
 <body class="subtle-grid antialiased selection:bg-navy selection:text-white">
 
   <!-- =====================================================================
-       頂部導覽列：統一字體、純中文選單、左側圓形 Himydream studio 徽章
+       頂部導覽列：品牌徽章 + 右上角預約評估按鈕
   ====================================================================== -->
-  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 pointer-events-none">
+  <header class="fixed top-0 left-0 right-0 z-50 pointer-events-none">
     <div class="max-w-7xl mx-auto px-5 sm:px-10 h-24 flex items-center justify-between">
 
       <!-- 左上角：圓形 LOGO ICON + Himydream studio -->
       <a href="#" class="pointer-events-auto group inline-flex items-center gap-3.5">
-        <div class="brand-medallion w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white flex items-center justify-center p-1 relative overflow-hidden">
-          <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Himydream studio">
+        <div
+          class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-xs flex items-center justify-center p-1 relative overflow-hidden">
+          <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"
+            aria-label="Himydream studio">
             <circle cx="110" cy="110" r="106" fill="#FAFBFD" />
             <circle cx="110" cy="110" r="98" fill="none" stroke="#1B2D4F" stroke-opacity="0.14" stroke-width="2" />
-            <text x="110" y="106" text-anchor="middle" fill="#1B2D4F"
-              font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5">
+            <text x="110" y="106" text-anchor="middle" fill="#1B2D4F" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="800" font-size="25" letter-spacing="-0.5">
               Himydream
             </text>
-            <path d="M 56 121 C 94 113, 134 113, 168 121"
-              fill="none" stroke="#1B2D4F" stroke-width="2.6" stroke-linecap="round" />
-            <text x="110" y="145" text-anchor="middle" fill="#1B2D4F"
-              font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="14" letter-spacing="4">
+            <path d="M 56 121 C 94 113, 134 113, 168 121" fill="none" stroke="#1B2D4F" stroke-width="2.6"
+              stroke-linecap="round" />
+            <text x="110" y="145" text-anchor="middle" fill="#1B2D4F" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="600" font-size="14" letter-spacing="4">
               studio
             </text>
           </svg>
@@ -243,24 +256,9 @@
         </div>
       </a>
 
-      <!-- 中間視角切換器（統一無襯線字體與圓潤膠囊造型，呼應圖二右上按鈕） -->
-      <div class="pointer-events-auto hidden md:flex items-center bg-white/80 backdrop-blur-md rounded-full p-1 shadow-xs border border-ink/5">
-        <button type="button" id="nav-btn-stack" onclick="scrollToDeck(0)" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-ink text-white transition-colors">
-          堆疊總覽
-        </button>
-        <button type="button" id="nav-btn-expand" onclick="scrollToDeck(0.88)" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slateText hover:text-ink transition-colors">
-          展開全部服務
-        </button>
-        <a id="nav-btn-work" href="#work" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slateText hover:text-ink transition-colors">
-          產品實績
-        </a>
-        <a id="nav-btn-architecture" href="#architecture" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slateText hover:text-ink transition-colors">
-          技術底層架構
-        </a>
-      </div>
-
-      <!-- 右上角膠囊按鈕（還原圖二右上角 Waitlist 膠囊按鈕風格，純中文） -->
-      <a href="#contact" class="pointer-events-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-ink text-ink hover:text-white text-xs font-semibold shadow-xs border border-ink/10 transition-all active:scale-95">
+      <!-- 右上角膠囊按鈕 -->
+      <a href="#contact"
+        class="pointer-events-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-ink text-ink hover:text-white text-xs font-semibold shadow-xs border border-ink/10 transition-all active:scale-95">
         <span>預約評估</span>
         <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
       </a>
@@ -268,47 +266,43 @@
   </header>
 
   <!-- =====================================================================
-       核心互動舞台：280vh 滾動驅動
-       狀態 A（頂部）：圖二冷灰銀底色 + 5 張高彩立體實體卡片堆疊 + 右下角漂浮卡片裝飾
-       狀態 B（向下滑動）：轉為圖三暖白底色 + 5 張細膩磨砂光學漸層卡片展開
+       核心互動舞台：280vh 滾動驅動 3D 卡片堆疊與展開 + 旋轉無敵星星
   ====================================================================== -->
   <section id="deck-scroll-section" class="relative h-[280vh] w-full">
     <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-24 pb-7 px-5 sm:px-10">
 
-      <!-- 右側極淡直排浮水印（僅首屏堆疊狀態顯示，還原圖一／圖二右側背景大字） -->
-      <div id="bg-watermark" class="fixed right-4 top-1/2 -translate-y-1/2 pointer-events-none select-none hidden xl:block transition-opacity duration-200" style="writing-mode: vertical-rl;">
+      <!-- 右側極淡直排浮水印 -->
+      <div id="bg-watermark"
+        class="fixed right-4 top-1/2 -translate-y-1/2 pointer-events-none select-none hidden xl:block transition-opacity duration-200"
+        style="writing-mode: vertical-rl;">
         <span class="font-black text-[7.5rem] text-ink/[0.03] tracking-widest leading-none">HIMYDREAM</span>
       </div>
 
-      <!-- 官網右下角：柔和漸層光暈 + 緩慢轉動的立體半透明橡果造型裝飾 -->
-      <div id="corner-deco-cards" class="fixed right-0 bottom-0 pointer-events-none select-none z-10 transition-all duration-200">
-        <!-- 右下角大範圍柔和彩虹漸層光暈 -->
-        <div class="w-[380px] h-[380px] sm:w-[460px] sm:h-[460px] rounded-full translate-x-1/4 translate-y-1/4 opacity-80 blur-2xl"
-             style="background: radial-gradient(circle at 45% 45%, rgba(165, 180, 252, 0.55) 0%, rgba(244, 114, 182, 0.42) 42%, rgba(125, 211, 252, 0.35) 72%, transparent 100%);">
+      <!-- 官網右下角：柔和漸層光暈 + 緩慢轉動的立體半透明無敵星星 -->
+      <div id="corner-deco-cards"
+        class="fixed right-0 bottom-0 pointer-events-none select-none z-10 transition-all duration-200">
+        <div
+          class="w-[380px] h-[380px] sm:w-[460px] sm:h-[460px] rounded-full translate-x-1/4 translate-y-1/4 opacity-80 blur-2xl"
+          style="background: radial-gradient(circle at 45% 45%, rgba(165, 180, 252, 0.55) 0%, rgba(244, 114, 182, 0.42) 42%, rgba(125, 211, 252, 0.35) 72%, transparent 100%);">
         </div>
-        <!-- 緩慢旋轉的立體光學橡果（Acorn） -->
         <div class="absolute right-8 bottom-8 sm:right-12 sm:bottom-12 w-24 h-24 sm:w-28 sm:h-28 animate-spin-acorn">
           <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="acornCap" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#818CF8" stop-opacity="0.88"/>
-                <stop offset="100%" stop-color="#C084FC" stop-opacity="0.85"/>
-              </linearGradient>
-              <linearGradient id="acornBody" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
-                <stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.78"/>
-                <stop offset="100%" stop-color="#FBCFE8" stop-opacity="0.85"/>
+              <linearGradient id="starPrism" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.96" />
+                <stop offset="35%" stop-color="#FDE047" stop-opacity="0.88" />
+                <stop offset="70%" stop-color="#F472B6" stop-opacity="0.82" />
+                <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.88" />
               </linearGradient>
             </defs>
-            <g transform="rotate(24 60 60)">
-              <!-- 橡果蒂柄 -->
-              <path d="M 60 12 C 60 12, 65 20, 62 28" fill="none" stroke="#818CF8" stroke-width="4.5" stroke-linecap="round"/>
-              <!-- 橡果果實主體 -->
-              <path d="M 34 48 C 32 76, 46 96, 60 104 C 74 96, 88 76, 86 48 Z" fill="url(#acornBody)" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/>
-              <!-- 橡果帽蓋 -->
-              <path d="M 27 44 C 27 30, 93 30, 93 44 C 93 52, 27 52, 27 44 Z" fill="url(#acornCap)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-              <!-- 高光反光 -->
-              <ellipse cx="47" cy="68" rx="5" ry="12" transform="rotate(-14 47 68)" fill="rgba(255,255,255,0.75)"/>
+            <g transform="rotate(14 60 60)">
+              <path d="M 60 12 L 73 41 L 105 45 L 81 67 L 88 99 L 60 83 L 32 99 L 39 67 L 15 45 L 47 41 Z"
+                fill="url(#starPrism)" stroke="rgba(255,255,255,0.95)" stroke-width="4" stroke-linejoin="round" />
+              <ellipse cx="52" cy="54" rx="2.6" ry="7" fill="#1B2D4F" opacity="0.85" />
+              <ellipse cx="68" cy="54" rx="2.6" ry="7" fill="#1B2D4F" opacity="0.85" />
+              <circle cx="51" cy="51.5" r="1.1" fill="#FFFFFF" />
+              <circle cx="67" cy="51.5" r="1.1" fill="#FFFFFF" />
+              <path d="M 38 38 L 54 24" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-linecap="round" />
             </g>
           </svg>
         </div>
@@ -319,22 +313,20 @@
         <!-- 5 張雙態漸變卡片由 JS 動態生成與驅動 -->
       </div>
 
-      <!-- 首屏左下角純中文標題與特性列（已刪除多餘膠囊副標文字） -->
-      <div id="hero-editorial-footer" class="max-w-7xl mx-auto w-full z-10 pointer-events-none transition-all duration-150">
+      <!-- 首屏左下角純中文標題與特性列 -->
+      <div id="hero-editorial-footer"
+        class="max-w-7xl mx-auto w-full z-10 pointer-events-none transition-all duration-150">
         <div class="max-w-2xl">
-          <!-- 兩行主標題 + 行間彩虹切片 -->
           <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] text-ink leading-[1.22] tracking-tight">
             <span class="font-light">打造高規格</span>
-            <!-- 行間彩虹玻璃切片（還原圖二第一行右側膠囊切片） -->
             <span class="inline-block align-middle w-24 sm:w-36 h-6 sm:h-8 ml-2 rounded-full shadow-inner"
-                  style="background: linear-gradient(90deg, #60A5FA 0%, #C084FC 45%, #FB7185 80%, #FBBF24 100%);"></span>
+              style="background: linear-gradient(90deg, #60A5FA 0%, #C084FC 45%, #FB7185 80%, #FBBF24 100%);"></span>
             <br />
             <span class="font-extrabold">應用程式與</span>
             <span class="text-navy font-extrabold">＊</span>
-            <span class="font-extrabold">智能系統架構。</span>
+            <span class="font-extrabold">智能系統</span>
           </h1>
 
-          <!-- 底部三欄幾何微圖示特性列（還原圖二最下方三欄特性指標，純中文） -->
           <div class="flex flex-wrap items-center gap-6 sm:gap-9 mt-7 pt-5 border-t border-ink/10">
             <div class="flex items-center gap-2.5 text-ink">
               <div class="w-7 h-7 rounded-lg bg-white shadow-xs flex items-center justify-center animate-bob">
@@ -370,8 +362,9 @@
         </div>
       </div>
 
-      <!-- 展開狀態下的頂部標題列（還原圖三頂部雙欄排版，純中文且字體一致） -->
-      <div id="expanded-editorial-header" class="fixed top-24 left-0 right-0 z-10 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+      <!-- 展開狀態下的頂部標題列 -->
+      <div id="expanded-editorial-header"
+        class="fixed top-24 left-0 right-0 z-10 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-5 sm:px-10 flex flex-col md:flex-row md:items-end justify-between gap-2 pb-3">
           <div>
             <span class="text-xs font-bold tracking-widest text-slateText block mb-1">核心服務項目</span>
@@ -381,7 +374,7 @@
             </h2>
           </div>
           <p class="text-xs sm:text-sm text-slateText max-w-sm leading-relaxed">
-            協助您開發 App、建立公司網站，或導入 AI 管理工具。選擇服務，即可聯絡我們討論需求。
+            我們為企業與團隊打造高效、安全且可擴充的軟體系統，點擊任一張卡片即可預約需求評估。
           </p>
         </div>
       </div>
@@ -397,291 +390,1206 @@
   </section>
 
   <!-- =====================================================================
-       區塊二：後台與工程技術底層（統一純中文、無雜訊）
+       區塊二：服務項目（上下兩排整齊的三欄式卡片：六大完整接案功能）
   ====================================================================== -->
-
-
-  <section id="work" aria-labelledby="work-title" class="relative z-30 bg-warmBg border-t border-ink/10 py-20 sm:py-28">
-    <div class="max-w-7xl mx-auto px-5 sm:px-10">
-      <div class="mb-10 reveal-up">
-        <h2 id="work-title" class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">產品實績</h2>
-        <p class="text-sm sm:text-base text-slateText mt-4">從 App 到部落格網站，涵蓋親子學習、旅行探索、生活服務與內容分享。</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://www.kanpaiyakiniku.com.tw/" target="_blank" rel="noopener noreferrer" aria-label="查看乾杯燒肉居酒屋官方網站（另開分頁）" class="bg-warmBg aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/kanpai-yakiniku.jpg" alt="乾杯燒肉居酒屋品牌形象" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">餐飲品牌</span>
-              <span class="px-3 py-1.5 rounded-full bg-sky-50">網站</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">乾杯燒肉居酒屋官方網站</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">以「大口吃肉痛快乾杯」為品牌精神，介紹和牛燒肉與特色活動，呈現乾杯燒肉居酒屋的餐飲體驗。</p>
-            <a href="https://www.kanpaiyakiniku.com.tw/" target="_blank" rel="noopener noreferrer" aria-label="瀏覽乾杯燒肉居酒屋官方網站（另開分頁）" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-navy hover:underline underline-offset-4">
-              瀏覽網站 <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://apps.apple.com/tw/app/id6612026301" target="_blank" rel="noopener noreferrer" aria-label="查看麗文校園書城平台（另開分頁）" class="bg-sky-50/70 aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/my_project_16.png" alt="麗文校園書城平台 App 畫面" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">校園購物</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">麗文校園書城平台</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">以 Riverpod 與 Freezed 建構校園書籍訂購與會員購物平台，整合 Firebase 認證、推播通知與雲端圖片儲存。</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4">
-              <a href="https://apps.apple.com/tw/app/id6612026301" target="_blank" rel="noopener noreferrer" aria-label="麗文校園書城平台 App Store（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">App Store <span aria-hidden="true">↗</span></a>
-              <a href="https://play.google.com/store/apps/details?id=com.liwen.app" target="_blank" rel="noopener noreferrer" aria-label="麗文校園書城平台 Google Play（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">Google Play <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://apps.apple.com/tw/app/id6479200164" target="_blank" rel="noopener noreferrer" aria-label="查看iQun（另開分頁）" class="bg-sky-50/70 aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/my_project_17.webp" alt="iQun App 畫面" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">硬體連動</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">iQun</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">採用 View–BLoC–Repository 分層架構開發之 Flutter 硬體連動產品，透過 Platform Channels 串接原生硬體通訊層。</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4">
-              <a href="https://apps.apple.com/tw/app/id6479200164" target="_blank" rel="noopener noreferrer" aria-label="iQun App Store（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">App Store <span aria-hidden="true">↗</span></a>
-              <a href="https://play.google.com/store/apps/details?id=com.kaigai.iqun" target="_blank" rel="noopener noreferrer" aria-label="iQun Google Play（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">Google Play <span aria-hidden="true">↗</span></a>
-              <a href="https://www.zeczec.com/projects/iqun-led-x" target="_blank" rel="noopener noreferrer" aria-label="iQun 募資專案（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">募資專案 <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://apps.apple.com/us/app/id6463616454" target="_blank" rel="noopener noreferrer" aria-label="查看寵物領養與協尋平台（另開分頁）" class="bg-sky-50/70 aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/my_project_11.webp" alt="寵物領養與協尋平台 App 畫面" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">寵物協尋</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">寵物領養與協尋平台</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">使用 SwiftUI 開發之 iOS 應用，協助毛孩尋找領養家庭並記錄走失協尋資訊。</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4">
-              <a href="https://apps.apple.com/us/app/id6463616454" target="_blank" rel="noopener noreferrer" aria-label="寵物領養與協尋平台 App Store（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">App Store <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://www.youtube.com/watch?v=3mn-q4M4PfI" target="_blank" rel="noopener noreferrer" aria-label="查看Switch 遊戲比價神器（另開分頁）" class="bg-sky-50/70 aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/6_apk.webp" alt="Switch 遊戲比價神器 App 畫面" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">遊戲比價</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">Switch 遊戲比價神器</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">以 PHP 排程爬蟲自動蒐集官方價格資料並建立 MySQL 比價服務，搭配原生雙平台客戶端，曾達每月約 1,000 活躍用戶。</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4">
-              <a href="https://www.youtube.com/watch?v=3mn-q4M4PfI" target="_blank" rel="noopener noreferrer" aria-label="Switch 遊戲比價神器 影片介紹（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">影片介紹 <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://himydream.me/bunny-catcher-privacy/baby-learns-english/" target="_blank" rel="noopener noreferrer" aria-label="查看寶貝學英文（另開分頁）" class="bg-pink-50/60 aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/baby-learns-english.png" alt="寶貝學英文 App 畫面" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">親子學習</span>
-              <span class="px-3 py-1.5 rounded-full bg-sky-50">iOS / Android</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">寶貝學英文</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">透過可愛角色、聲音與趣味互動，陪孩子從 A 到 Z 開心認識英文字母與發音。</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4">
-              <a href="https://apps.apple.com/app/id6786215177" target="_blank" rel="noopener noreferrer" aria-label="寶貝學英文 App Store（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">App Store <span aria-hidden="true">↗</span></a>
-              <a href="https://play.google.com/store/apps/details?id=com.himydream.bunnycatch" target="_blank" rel="noopener noreferrer" aria-label="寶貝學英文 Google Play（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">Google Play <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://himydream.me/studio/pet-adoption-record/" target="_blank" rel="noopener noreferrer" aria-label="查看寵物領養紀錄（另開分頁）" class="bg-sky-50/70 aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/pet-adoption-record.png" alt="寵物領養紀錄 App 畫面" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">寵物領養</span>
-              <span class="px-3 py-1.5 rounded-full bg-sky-50">iOS / Android</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">寵物領養紀錄</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">尋找等待家的狗狗與貓咪、留意走失寵物消息，也能收藏喜歡的毛孩，記下體重與看診紀錄。</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4">
-              <a href="https://apps.apple.com/us/app/id6737406473" target="_blank" rel="noopener noreferrer" aria-label="寵物領養紀錄 App Store（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">App Store <span aria-hidden="true">↗</span></a>
-              <a href="https://play.google.com/store/apps/details?id=com.meetstudio.app.adoptpet" target="_blank" rel="noopener noreferrer" aria-label="寵物領養紀錄 Google Play（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">Google Play <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://himydream.me/activity_event_map/taiwan-travel-map-app/" target="_blank" rel="noopener noreferrer" aria-label="查看台灣吃喝玩樂地圖（另開分頁）" class="bg-pink-50/60 aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/taiwan-travel-map.webp" alt="台灣吃喝玩樂地圖 App 畫面" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">活動地圖</span>
-              <span class="px-3 py-1.5 rounded-full bg-sky-50">iOS / Android</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">台灣吃喝玩樂地圖</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">整合全台景點、活動與餐廳，支援附近搜尋、想去清單、旅行足跡與地圖導航。</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4">
-              <a href="https://apps.apple.com/us/app/id6446348643" target="_blank" rel="noopener noreferrer" aria-label="台灣吃喝玩樂地圖 App Store（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">App Store <span aria-hidden="true">↗</span></a>
-              <a href="https://play.google.com/store/apps/details?id=com.meetstudio.event" target="_blank" rel="noopener noreferrer" aria-label="台灣吃喝玩樂地圖 Google Play（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">Google Play <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://apps.apple.com/tw/app/id6740760982" target="_blank" rel="noopener noreferrer" aria-label="查看星際毛毛（另開分頁）" class="bg-sky-50/70 aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/my_project_15.png" alt="星際毛毛 App 畫面" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">寵物醫療</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">星際毛毛</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">以 Riverpod 與 Freezed 打造並串接台灣寵物醫院系統，支援飲食、體重與健康病歷追蹤，並整合 Firebase 認證與推播服務。</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4">
-              <a href="https://apps.apple.com/tw/app/id6740760982" target="_blank" rel="noopener noreferrer" aria-label="星際毛毛 App Store（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">App Store <span aria-hidden="true">↗</span></a>
-              <a href="https://play.google.com/store/apps/details?id=com.astroflood.prod" target="_blank" rel="noopener noreferrer" aria-label="星際毛毛 Google Play（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">Google Play <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://play.google.com/store/apps/details?id=tw.goodjob.askfacemaskapp&amp;pli=1" target="_blank" rel="noopener noreferrer" aria-label="查看問口罩庫存地圖（另開分頁）" class="bg-sky-50/70 aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/my_project_9.webp" alt="問口罩庫存地圖 App 畫面" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">庫存查詢</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">問口罩庫存地圖</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">於疫情期間快速開發之定位查詢 App，串接開放資料協助全台民眾即時查找鄰近藥局口罩與快篩庫存。</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4">
-              <a href="https://play.google.com/store/apps/details?id=tw.goodjob.askfacemaskapp&amp;pli=1" target="_blank" rel="noopener noreferrer" aria-label="問口罩庫存地圖 Google Play（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">Google Play <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://apps.apple.com/tw/app/ctpts/id1603941821" target="_blank" rel="noopener noreferrer" aria-label="查看醫療病患狀態通知平台（另開分頁）" class="bg-sky-50/70 aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/my_project_7.webp" alt="醫療病患狀態通知平台 App 畫面" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">醫療通知</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">醫療病患狀態通知平台</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">協助長庚紀念醫院建置醫師專用查詢與即時通知平台，提升臨床端即時資訊掌握效率。</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4">
-              <a href="https://apps.apple.com/tw/app/ctpts/id1603941821" target="_blank" rel="noopener noreferrer" aria-label="醫療病患狀態通知平台 App Store（另開分頁）" class="text-sm font-bold text-navy hover:underline underline-offset-4">App Store <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="bg-white rounded-3xl border border-ink/10 overflow-hidden flex flex-col reveal-up">
-          <a href="https://himydream.me/" target="_blank" rel="noopener noreferrer" aria-label="查看 HiMyDream 部落格（另開分頁）" class="bg-pink-50/60 aspect-[4/3] p-5 sm:p-6 flex items-center justify-center">
-            <img src="./assets/images/himydream-blog.png" alt="HiMyDream 部落格網站預覽" loading="lazy" decoding="async" class="w-full h-full object-contain" />
-          </a>
-          <div class="p-6 sm:p-8 flex flex-col flex-1">
-            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slateText">
-              <span class="px-3 py-1.5 rounded-full bg-warmBg">部落格</span>
-              <span class="px-3 py-1.5 rounded-full bg-sky-50">網站</span>
-            </div>
-            <h3 class="text-xl font-extrabold text-ink mt-5 mb-3">HiMyDream 部落格</h3>
-            <p class="text-sm text-slateText leading-relaxed mb-8">由二寶媽 Nanami 分享育兒生活、親子旅遊住宿與國外旅居紀錄，也提供 UI/UX 設計與自媒體行銷合作。</p>
-            <a href="https://himydream.me/" target="_blank" rel="noopener noreferrer" aria-label="瀏覽 HiMyDream 部落格（另開分頁）" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-navy hover:underline underline-offset-4">
-              瀏覽網站 <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="architecture" class="relative z-30 bg-white border-t border-ink/10 py-20 sm:py-28">
-    <div class="max-w-7xl mx-auto px-5 sm:px-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between pb-10 mb-12 border-b border-ink/10 gap-4 reveal-up">
-        <div>
-          <span class="text-xs font-bold tracking-widest text-slateText">技術底層架構</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mt-1.5">
-            後台核心與系統交付標準
-          </h2>
-        </div>
-        <p class="text-xs sm:text-sm text-slateText max-w-md">
-          由工程團隊直接對接，具備高隔離打包、獨立管理後台、智能流程整合與主動式資安維護能力。
-        </p>
+  <section id="architecture" class="relative z-30 border-t border-ink/10 py-20 sm:py-28 overflow-hidden"
+    style="background: radial-gradient(circle at 12% 18%, rgba(219, 234, 254, 0.55) 0%, transparent 45%), radial-gradient(circle at 88% 25%, rgba(243, 232, 255, 0.55) 0%, transparent 45%), radial-gradient(circle at 50% 90%, rgba(209, 250, 229, 0.45) 0%, transparent 50%), #FAF9F6;">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 relative z-10">
+      <div class="pb-10 mb-12 border-b border-ink/10 reveal-up">
+        <span class="text-xs font-bold tracking-widest text-slateText">服務項目</span>
+        <h2 class="text-3xl sm:text-5xl font-black text-ink tracking-tight mt-2">
+          服務項目
+        </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="p-7 rounded-2xl bg-warmBg/70 hover:bg-warmBg transition-colors reveal-up">
-          <span class="text-xs font-extrabold text-navy">01</span>
-          <h3 class="text-lg font-bold text-ink mt-2.5 mb-2">全端與獨立管理後台</h3>
-          <p class="text-xs sm:text-sm text-slateText leading-relaxed">
-            高併發介面架構、多角色權限控管、資料庫效能調校與自動化部署，讓管理後台直覺好操作。
-          </p>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+
+        <!-- 卡片一：客製化 APP 應用程式開發 -->
+        <div class="arch-card arch-theme-cyan p-7 sm:p-8 flex flex-col justify-between reveal-up group">
+          <div>
+            <!-- 頂部手機 APP 互動展示視覺區 -->
+            <div class="w-full h-44 rounded-2xl mb-5 relative overflow-hidden border border-white/90 shadow-inner"
+              style="background: radial-gradient(circle at 25% 20%, rgba(186, 230, 253, 0.72) 0%, rgba(224, 242, 254, 0.52) 55%, rgba(255, 255, 255, 0.8) 100%);">
+              <svg viewBox="0 0 420 185" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <g class="transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+                  <rect x="150" y="14" width="120" height="195" rx="22" fill="#151821" stroke="rgba(255,255,255,0.9)"
+                    stroke-width="2.5" />
+                  <rect x="156" y="20" width="108" height="183" rx="17" fill="#F8FAFC" />
+                  <rect x="193" y="25" width="34" height="7" rx="3.5" fill="#151821" />
+                  <rect x="164" y="40" width="92" height="44" rx="10" fill="url(#appCardGrad)" />
+                  <circle cx="177" cy="54" r="6" fill="rgba(255,255,255,0.9)" />
+                  <rect x="188" y="50" width="44" height="5" rx="2.5" fill="#FFFFFF" />
+                  <rect x="188" y="58" width="28" height="4" rx="2" fill="rgba(255,255,255,0.75)" />
+                  <rect x="172" y="70" width="76" height="6" rx="3" fill="rgba(255,255,255,0.35)" />
+                  <rect x="164" y="92" width="43" height="36" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+                  <circle cx="176" cy="104" r="4.5" fill="#38BDF8" />
+                  <rect x="171" y="114" width="26" height="4" rx="2" fill="#94A3B8" />
+                  <rect x="213" y="92" width="43" height="36" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+                  <circle cx="225" cy="104" r="4.5" fill="#818CF8" />
+                  <rect x="220" y="114" width="26" height="4" rx="2" fill="#94A3B8" />
+                  <rect x="164" y="135" width="92" height="24" rx="7" fill="#E0F2FE" />
+                  <rect x="172" y="144" width="52" height="5" rx="2.5" fill="#0284C7" />
+                </g>
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-2 group-hover:-translate-y-1">
+                  <rect x="24" y="32" width="108" height="42" rx="12" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <circle cx="43" cy="53" r="9" fill="#BAE6FD" />
+                  <circle cx="43" cy="53" r="4" fill="#0284C7" />
+                  <rect x="59" y="45" width="56" height="6" rx="3" fill="#1E293B" />
+                  <rect x="59" y="55" width="38" height="5" rx="2.5" fill="#94A3B8" />
+                </g>
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-2 group-hover:-translate-y-1">
+                  <rect x="288" y="34" width="108" height="44" rx="12" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="299" y="46" width="40" height="20" rx="6" fill="#151821" />
+                  <text x="319" y="59" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif"
+                    font-weight="800" font-size="9">iOS</text>
+                  <rect x="345" y="46" width="42" height="20" rx="6" fill="#0EA5E9" />
+                  <text x="366" y="59" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif"
+                    font-weight="800" font-size="8.5">Android</text>
+                </g>
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-1.5 group-hover:translate-y-1">
+                  <rect x="28" y="96" width="104" height="46" rx="12" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <circle cx="47" cy="119" r="9" fill="#DCFCE7" />
+                  <path d="M 43 119 L 46 122 L 52 116" fill="none" stroke="#10B981" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="63" y="111" width="54" height="6" rx="3" fill="#1E293B" />
+                  <rect x="63" y="121" width="34" height="5" rx="2.5" fill="#94A3B8" />
+                </g>
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-1.5 group-hover:translate-y-1">
+                  <rect x="288" y="98" width="108" height="46" rx="12" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="302" y="124" width="8" height="10" rx="2" fill="#BAE6FD" />
+                  <rect x="314" y="117" width="8" height="17" rx="2" fill="#7DD3FC" />
+                  <rect x="326" y="111" width="8" height="23" rx="2" fill="#38BDF8" />
+                  <rect x="338" y="106" width="8" height="28" rx="2" fill="#0284C7" />
+                  <rect x="354" y="112" width="30" height="5" rx="2.5" fill="#1E293B" />
+                  <rect x="354" y="121" width="22" height="5" rx="2.5" fill="#0284C7" />
+                </g>
+                <defs>
+                  <linearGradient id="appCardGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0284C7" />
+                    <stop offset="100%" stop-color="#38BDF8" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-[11px] font-bold text-cyan-700 shadow-2xs mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
+              <span>原生與跨平台行動端開發</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-[1.65rem] font-black text-ink tracking-tight leading-snug mb-4">
+              客製化 APP<br />
+              <span class="bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">應用程式開發</span>
+            </h3>
+
+            <ul class="space-y-3 text-xs sm:text-[13px] text-slateText leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-1.5 shrink-0"></span>
+                <span>iOS / Android 雙平台原生與高效能跨平台架構開發</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-1.5 shrink-0"></span>
+                <span>品牌專屬 UI/UX 互動介面與深色模式流暢轉場</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-1.5 shrink-0"></span>
+                <span>即時推播通知、GPS 定位、相機掃碼與生物辨識登入</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-1.5 shrink-0"></span>
+                <span>App Store / Google Play 雙商店上架送審與版本維護</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-cyan-900/10">
+            <button type="button" onclick="chooseServiceAndScroll('客製化 APP 應用程式開發')"
+              class="w-full py-2.5 px-4 rounded-xl bg-white/85 hover:bg-ink text-ink hover:text-white text-xs font-bold transition-all flex items-center justify-between shadow-2xs">
+              <span>預約 APP 應用程式開發評估</span>
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </button>
+          </div>
         </div>
 
-        <div class="p-7 rounded-2xl bg-warmBg/70 hover:bg-warmBg transition-colors reveal-up" style="transition-delay: 70ms;">
-          <span class="text-xs font-extrabold text-navy">02</span>
-          <h3 class="text-lg font-bold text-ink mt-2.5 mb-2">虛擬包與虛擬機隔離封裝</h3>
-          <p class="text-xs sm:text-sm text-slateText leading-relaxed">
-            應用程式多渠道虛擬包環境隔離與上架協助，搭配伺服器端虛擬機整機映像檔打包，支援一鍵還原。
-          </p>
+        <!-- 卡片二：全通路數位行銷與品牌成長實戰代操 -->
+        <div class="arch-card arch-theme-amber p-7 sm:p-8 flex flex-col justify-between reveal-up group"
+          style="transition-delay: 70ms;">
+          <div>
+            <!-- 頂部社群、Threads、SEO 與媒體流量互動視覺區 -->
+            <div class="w-full h-44 rounded-2xl mb-5 relative overflow-hidden border border-white/90 shadow-inner"
+              style="background: radial-gradient(circle at 25% 20%, rgba(254, 240, 138, 0.68) 0%, rgba(254, 215, 170, 0.52) 55%, rgba(255, 255, 255, 0.85) 100%);">
+              <svg viewBox="0 0 420 185" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="seoBarGrad" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#F59E0B" />
+                    <stop offset="100%" stop-color="#FB7185" />
+                  </linearGradient>
+                  <linearGradient id="igRingGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#F59E0B" />
+                    <stop offset="50%" stop-color="#EC4899" />
+                    <stop offset="100%" stop-color="#8B5CF6" />
+                  </linearGradient>
+                </defs>
+
+                <!-- 中央 SEO 與關鍵字成長指標主卡 -->
+                <g class="transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+                  <rect x="148" y="18" width="124" height="148" rx="18" fill="rgba(255,255,255,0.94)" stroke="#FFFFFF"
+                    stroke-width="2" />
+                  <rect x="160" y="28" width="100" height="22" rx="11" fill="#FEF3C7" />
+                  <circle cx="173" cy="39" r="4" fill="none" stroke="#D97706" stroke-width="1.6" />
+                  <line x1="176" y1="42" x2="179" y2="45" stroke="#D97706" stroke-width="1.6" stroke-linecap="round" />
+                  <text x="216" y="42.5" text-anchor="middle" fill="#B45309" font-family="'Noto Sans TC', sans-serif"
+                    font-weight="800" font-size="8.5">SEO 關鍵字首頁</text>
+                  <rect x="166" y="102" width="13" height="26" rx="4" fill="#FDE68A" />
+                  <rect x="185" y="92" width="13" height="36" rx="4" fill="#FCD34D" />
+                  <rect x="204" y="80" width="13" height="48" rx="4" fill="#FBBF24" />
+                  <rect x="223" y="68" width="13" height="60" rx="4" fill="url(#seoBarGrad)" />
+                  <rect x="242" y="56" width="13" height="72" rx="4" fill="url(#seoBarGrad)" />
+                  <path d="M 172 95 L 191 84 L 210 73 L 229 61 L 248 49" fill="none" stroke="#EA580C" stroke-width="2"
+                    stroke-linecap="round" />
+                  <circle cx="248" cy="49" r="3.5" fill="#EA580C" />
+                  <rect x="160" y="136" width="100" height="20" rx="8" fill="#151821" />
+                  <text x="210" y="149" text-anchor="middle" fill="#FFFFFF"
+                    font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="8.5">ROAS 廣告轉換 UP
+                    +</text>
+                </g>
+
+                <!-- 左上浮動小卡：IG / FB 社群互動 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-2 group-hover:-translate-y-1">
+                  <rect x="22" y="24" width="112" height="58" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="34" y="34" width="22" height="22" rx="6" fill="none" stroke="url(#igRingGrad)"
+                    stroke-width="2.2" />
+                  <circle cx="45" cy="45" r="4.5" fill="none" stroke="url(#igRingGrad)" stroke-width="2" />
+                  <circle cx="51" cy="39" r="1.3" fill="#EC4899" />
+                  <rect x="64" y="36" width="56" height="6" rx="3" fill="#1E293B" />
+                  <rect x="64" y="46" width="38" height="5" rx="2.5" fill="#94A3B8" />
+                  <path
+                    d="M 39 67 C 37 64.5, 33 65.5, 33 68.5 C 33 71, 39 74.5, 39 74.5 C 39 74.5, 45 71, 45 68.5 C 45 65.5, 41 64.5, 39 67 Z"
+                    fill="#F43F5E" />
+                  <text x="51" y="72.5" fill="#E11D48" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800"
+                    font-size="8.5">+340% 觸及</text>
+                </g>
+
+                <!-- 左下浮動小卡：Threads 串文熱度 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-1.5 group-hover:translate-y-1">
+                  <rect x="26" y="96" width="108" height="58" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <circle cx="46" cy="117" r="11" fill="#151821" />
+                  <text x="46" y="121.5" text-anchor="middle" fill="#FFFFFF"
+                    font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13">@</text>
+                  <text x="64" y="116" fill="#151821" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800"
+                    font-size="9.5">Threads</text>
+                  <text x="64" y="127" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">爆款串文導流</text>
+                  <rect x="36" y="136" width="86" height="6" rx="3" fill="#F1F5F9" />
+                  <rect x="36" y="136" width="64" height="6" rx="3" fill="#F59E0B" />
+                </g>
+
+                <!-- 右上浮動小卡：Blog 部落格與媒體曝光 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-2 group-hover:-translate-y-1">
+                  <rect x="286" y="24" width="112" height="58" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="298" y="34" width="38" height="16" rx="5" fill="#FFEDD5" />
+                  <text x="317" y="45" text-anchor="middle" fill="#EA580C" font-family="'Plus Jakarta Sans', sans-serif"
+                    font-weight="800" font-size="8">MEDIA</text>
+                  <text x="342" y="45" fill="#1E293B" font-family="'Noto Sans TC', sans-serif" font-weight="700"
+                    font-size="8">媒體 · Blog</text>
+                  <rect x="298" y="56" width="88" height="5" rx="2.5" fill="#CBD5E1" />
+                  <rect x="298" y="65" width="64" height="5" rx="2.5" fill="#E2E8F0" />
+                </g>
+
+                <!-- 右下浮動小卡：短影音與商業拍攝 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-1.5 group-hover:translate-y-1">
+                  <rect x="286" y="96" width="112" height="58" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <circle cx="310" cy="125" r="12" fill="#F97316" />
+                  <polygon points="307,120 307,130 316,125" fill="#FFFFFF" />
+                  <text x="329" y="122" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8.5">短影音企劃</text>
+                  <text x="329" y="133" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">Reels / 形象片</text>
+                </g>
+              </svg>
+            </div>
+
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-[11px] font-bold text-amber-700 shadow-2xs mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span>全通路流量與代操事業部</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-[1.65rem] font-black text-ink tracking-tight leading-snug mb-4">
+              全通路數位行銷與<br />
+              <span class="bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent">品牌成長實戰代操</span>
+            </h3>
+
+            <ul class="space-y-3 text-xs sm:text-[13px] text-slateText leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                <span>IG / FB 官方粉專與 Threads 脆全託管代操、視覺定調與受眾再行銷</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                <span>SEO 搜尋引擎排名優化與 Google 關鍵字廣告精準投放</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                <span>商業形象宣傳片、Reels / 短影音腳本企劃與現場拍攝剪輯</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                <span>新聞媒體發稿曝光與人氣 Blog 部落客／KOL 開箱口碑合作</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-amber-900/10">
+            <button type="button" onclick="chooseServiceAndScroll('全通路數位行銷與品牌成長實戰代操')"
+              class="w-full py-2.5 px-4 rounded-xl bg-white/85 hover:bg-ink text-ink hover:text-white text-xs font-bold transition-all flex items-center justify-between shadow-2xs">
+              <span>預約品牌行銷與代操顧問評估</span>
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </button>
+          </div>
         </div>
 
-        <div class="p-7 rounded-2xl bg-warmBg/70 hover:bg-warmBg transition-colors reveal-up" style="transition-delay: 140ms;">
-          <span class="text-xs font-extrabold text-navy">03</span>
-          <h3 class="text-lg font-bold text-ink mt-2.5 mb-2">人工智慧管理化系統</h3>
-          <p class="text-xs sm:text-sm text-slateText leading-relaxed">
-            串接企業私有知識庫檢索、智能客服分流與自動化審批工作流，將智能輔助深度嵌入日常營運。
-          </p>
+        <!-- 卡片三：品牌官網建置與設計 -->
+        <div class="arch-card arch-theme-indigo p-7 sm:p-8 flex flex-col justify-between reveal-up group">
+          <div>
+            <!-- 頂部品牌官網與購物站互動展示視覺區 -->
+            <div class="w-full h-44 rounded-2xl mb-5 relative overflow-hidden border border-white/90 shadow-inner"
+              style="background: radial-gradient(circle at 25% 20%, rgba(199, 210, 254, 0.72) 0%, rgba(251, 207, 232, 0.48) 55%, rgba(255, 255, 255, 0.85) 100%);">
+              <svg viewBox="0 0 420 185" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="webHeroGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#4F46E5" />
+                    <stop offset="100%" stop-color="#EC4899" />
+                  </linearGradient>
+                </defs>
+
+                <!-- 中央品牌官網瀏覽器視窗 -->
+                <g class="transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+                  <rect x="136" y="18" width="148" height="148" rx="16" fill="rgba(255,255,255,0.95)" stroke="#FFFFFF"
+                    stroke-width="2" />
+                  <!-- 瀏覽器頂欄 -->
+                  <circle cx="150" cy="30" r="3" fill="#FCA5A5" />
+                  <circle cx="159" cy="30" r="3" fill="#FDE047" />
+                  <circle cx="168" cy="30" r="3" fill="#86EFAC" />
+                  <rect x="178" y="26" width="92" height="8" rx="4" fill="#F1F5F9" />
+                  <!-- Hero 視覺橫幅 -->
+                  <rect x="148" y="42" width="124" height="52" rx="10" fill="url(#webHeroGrad)" />
+                  <rect x="158" y="53" width="54" height="6" rx="3" fill="#FFFFFF" />
+                  <rect x="158" y="63" width="38" height="4" rx="2" fill="rgba(255,255,255,0.8)" />
+                  <rect x="158" y="74" width="34" height="11" rx="5.5" fill="#FFFFFF" />
+                  <circle cx="244" cy="68" r="15" fill="rgba(255,255,255,0.22)" />
+                  <!-- 商品卡片與購物車列 -->
+                  <rect x="148" y="102" width="38" height="34" rx="7" fill="#EEF2FF" stroke="#E0E7FF"
+                    stroke-width="1" />
+                  <rect x="191" y="102" width="38" height="34" rx="7" fill="#FDF2F8" stroke="#FCE7F3"
+                    stroke-width="1" />
+                  <rect x="234" y="102" width="38" height="34" rx="7" fill="#EEF2FF" stroke="#E0E7FF"
+                    stroke-width="1" />
+                  <rect x="148" y="143" width="124" height="14" rx="7" fill="#151821" />
+                  <text x="210" y="152.5" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif"
+                    font-weight="800" font-size="7.5">品牌官網 · 購物車結帳</text>
+                </g>
+
+                <!-- 左上浮動小卡：一頁式 / 形象官網 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-2 group-hover:-translate-y-1">
+                  <rect x="18" y="24" width="108" height="56" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="28" y="34" width="42" height="16" rx="5" fill="#E0E7FF" />
+                  <text x="49" y="45" text-anchor="middle" fill="#4338CA" font-family="'Noto Sans TC', sans-serif"
+                    font-weight="800" font-size="8">2萬 / 3萬</text>
+                  <text x="76" y="45" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8">官網方案</text>
+                  <text x="28" y="65" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">一頁式與品牌形象設計</text>
+                </g>
+
+                <!-- 左下浮動小卡：購物站電商 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-1.5 group-hover:translate-y-1">
+                  <rect x="22" y="96" width="104" height="56" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <circle cx="42" cy="117" r="10" fill="#FCE7F3" />
+                  <path d="M 37 114 L 40 114 L 41 120 L 46 120 L 47 116 L 40.5 116" fill="none" stroke="#DB2777"
+                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="58" y="116" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8.5">6萬起電商</text>
+                  <text x="58" y="127" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">專屬購物車結帳</text>
+                  <rect x="32" y="136" width="84" height="5" rx="2.5" fill="#EC4899" opacity="0.25" />
+                  <rect x="32" y="136" width="66" height="5" rx="2.5" fill="#EC4899" />
+                </g>
+
+                <!-- 右上浮動小卡：品牌 LOGO 與 RWD -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-2 group-hover:-translate-y-1">
+                  <rect x="294" y="24" width="108" height="56" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="304" y="34" width="38" height="16" rx="5" fill="#151821" />
+                  <text x="323" y="45" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif"
+                    font-weight="800" font-size="8">RWD</text>
+                  <text x="348" y="45" fill="#1E293B" font-family="'Noto Sans TC', sans-serif" font-weight="700"
+                    font-size="8">全裝置自適應</text>
+                  <rect x="304" y="56" width="88" height="5" rx="2.5" fill="#CBD5E1" />
+                  <rect x="304" y="65" width="64" height="5" rx="2.5" fill="#E2E8F0" />
+                </g>
+
+                <!-- 右下浮動小卡：每月資安防駭 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-1.5 group-hover:translate-y-1">
+                  <rect x="294" y="96" width="108" height="56" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <circle cx="314" cy="117" r="10" fill="#DCFCE7" />
+                  <path d="M 310 117 L 313 120 L 319 114" fill="none" stroke="#16A34A" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="330" y="116" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8.5">防駭防詐騙</text>
+                  <text x="330" y="127" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">購物站定期守護</text>
+                </g>
+              </svg>
+            </div>
+
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-[11px] font-bold text-indigo-600 shadow-2xs mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+              <span>品牌形象與公開方案</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-[1.65rem] font-black text-ink tracking-tight leading-snug mb-4">
+              品牌官網<br />
+              <span class="bg-gradient-to-r from-indigo-600 to-pink-500 bg-clip-text text-transparent">建置與設計</span>
+            </h3>
+
+            <!-- 三級公開方案價目表 -->
+            <div class="grid grid-cols-3 gap-2 mb-5">
+              <button type="button" onclick="chooseServiceAndScroll('品牌官網建置（一頁式商品購買頁 NT$ 20,000）')"
+                class="p-2.5 rounded-2xl bg-white/85 hover:bg-white border border-indigo-500/15 hover:border-indigo-500/40 text-left transition-all shadow-2xs active:scale-95">
+                <span class="block text-[10px] font-bold text-slateText">一頁式購買頁</span>
+                <span class="block text-sm sm:text-base font-black text-ink mt-0.5">2萬<span
+                    class="text-[10px] font-semibold text-slateText ml-0.5">台幣</span></span>
+              </button>
+              <button type="button" onclick="chooseServiceAndScroll('品牌官網建置（品牌形象官網 NT$ 30,000）')"
+                class="p-2.5 rounded-2xl bg-white/85 hover:bg-white border border-indigo-500/15 hover:border-indigo-500/40 text-left transition-all shadow-2xs active:scale-95">
+                <span class="block text-[10px] font-bold text-slateText">形象官網</span>
+                <span class="block text-sm sm:text-base font-black text-ink mt-0.5">3萬<span
+                    class="text-[10px] font-semibold text-slateText ml-0.5">台幣</span></span>
+              </button>
+              <button type="button" onclick="chooseServiceAndScroll('品牌官網建置（形象設計購物站電商 NT$ 60,000 起）')"
+                class="p-2.5 rounded-2xl bg-white/85 hover:bg-white border border-indigo-500/15 hover:border-indigo-500/40 text-left transition-all shadow-2xs active:scale-95">
+                <span class="block text-[10px] font-bold text-slateText">設計購物電商</span>
+                <span class="block text-sm sm:text-base font-black text-ink mt-0.5">6萬<span
+                    class="text-[10px] font-semibold text-slateText ml-0.5">起</span></span>
+              </button>
+            </div>
+
+            <ul class="space-y-2.5 text-xs sm:text-[13px] text-slateText leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0"></span>
+                <span>專屬購物車介面、優惠券折扣與結帳流程設計</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0"></span>
+                <span>品牌 LOGO 標誌設計與全站視覺識別規劃</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0"></span>
+                <span>手機、平板、電腦全裝置 RWD 自適應與 SEO 優化</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0"></span>
+                <span>每月定期資安維護巡檢，守護購物站與會員資料不受駭客攻擊或被詐騙集團盯上</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-indigo-900/10">
+            <button type="button" onclick="chooseServiceAndScroll('品牌官網建置與設計')"
+              class="w-full py-2.5 px-4 rounded-xl bg-white/85 hover:bg-ink text-ink hover:text-white text-xs font-bold transition-all flex items-center justify-between shadow-2xs">
+              <span>諮詢網站方案與報價</span>
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </button>
+          </div>
         </div>
 
-        <div class="p-7 rounded-2xl bg-warmBg/70 hover:bg-warmBg transition-colors reveal-up" style="transition-delay: 210ms;">
-          <span class="text-xs font-extrabold text-navy">04</span>
-          <h3 class="text-lg font-bold text-ink mt-2.5 mb-2">主動式資安與高可用維運</h3>
-          <p class="text-xs sm:text-sm text-slateText leading-relaxed">
-            全站傳輸加密、防火牆規則與漏洞修補、自動化快照備份與即時告警，確保系統穩定不中斷。
-          </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- 卡片四：人工智慧管理化系統整合 -->
+        <div class="arch-card arch-theme-blue p-7 sm:p-8 flex flex-col justify-between reveal-up group"
+          style="transition-delay: 140ms;">
+          <div>
+            <!-- 頂部 AI 智能中控與營運自動化互動視覺區 -->
+            <div class="w-full h-44 rounded-2xl mb-5 relative overflow-hidden border border-white/90 shadow-inner"
+              style="background: radial-gradient(circle at 25% 20%, rgba(191, 219, 254, 0.78) 0%, rgba(224, 242, 254, 0.52) 55%, rgba(255, 255, 255, 0.85) 100%);">
+              <svg viewBox="0 0 420 185" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="aiCoreGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2563EB" />
+                    <stop offset="100%" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+
+                <!-- 中央 AI 中控主視窗 -->
+                <g class="transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+                  <rect x="142" y="18" width="136" height="148" rx="18" fill="rgba(255,255,255,0.95)" stroke="#FFFFFF"
+                    stroke-width="2" />
+                  <!-- AI 核心徽章 -->
+                  <rect x="156" y="28" width="108" height="36" rx="10" fill="url(#aiCoreGrad)" />
+                  <circle cx="174" cy="46" r="10" fill="rgba(255,255,255,0.22)" />
+                  <text x="174" y="49.5" text-anchor="middle" fill="#FFFFFF"
+                    font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="9">AI</text>
+                  <text x="190" y="44" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8.5">企業智能中控</text>
+                  <text x="190" y="54" fill="rgba(255,255,255,0.85)" font-family="'Noto Sans TC', sans-serif"
+                    font-weight="600" font-size="6.8">知識庫 · 自動審批</text>
+                  <!-- 對話與報表預覽條 -->
+                  <rect x="156" y="72" width="84" height="16" rx="6" fill="#EFF6FF" />
+                  <rect x="163" y="78" width="56" height="4" rx="2" fill="#3B82F6" />
+                  <rect x="180" y="94" width="84" height="16" rx="6" fill="#F1F5F9" />
+                  <rect x="188" y="100" width="62" height="4" rx="2" fill="#64748B" />
+                  <rect x="156" y="116" width="108" height="14" rx="5" fill="#DBEAFE" />
+                  <rect x="156" y="136" width="108" height="20" rx="8" fill="#151821" />
+                  <text x="210" y="149" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif"
+                    font-weight="800" font-size="8">24H 智能客服與對帳</text>
+                </g>
+
+                <!-- 左上浮動小卡：LINE 24H 智能客服 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-2 group-hover:-translate-y-1">
+                  <rect x="20" y="24" width="110" height="56" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="30" y="34" width="38" height="16" rx="5" fill="#DCFCE7" />
+                  <text x="49" y="45" text-anchor="middle" fill="#15803D" font-family="'Plus Jakarta Sans', sans-serif"
+                    font-weight="800" font-size="8">LINE</text>
+                  <text x="74" y="45" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8">智能客服</text>
+                  <text x="30" y="65" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">自動回覆與客訴分流</text>
+                </g>
+
+                <!-- 左下浮動小卡：知識庫一問即答 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-1.5 group-hover:translate-y-1">
+                  <rect x="24" y="96" width="106" height="56" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <circle cx="44" cy="117" r="10" fill="#DBEAFE" />
+                  <text x="44" y="121" text-anchor="middle" fill="#1D4ED8" font-family="'Plus Jakarta Sans', sans-serif"
+                    font-weight="900" font-size="10">?</text>
+                  <text x="60" y="116" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8.5">知識庫檢索</text>
+                  <text x="60" y="127" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">規章報價一問即答</text>
+                </g>
+
+                <!-- 右上浮動小卡：自動報價與摘要 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-2 group-hover:-translate-y-1">
+                  <rect x="290" y="24" width="110" height="56" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="300" y="34" width="38" height="16" rx="5" fill="#E0F2FE" />
+                  <text x="319" y="45" text-anchor="middle" fill="#0369A1" font-family="'Noto Sans TC', sans-serif"
+                    font-weight="800" font-size="7.5">自動化</text>
+                  <text x="344" y="45" fill="#1E293B" font-family="'Noto Sans TC', sans-serif" font-weight="700"
+                    font-size="8">報價摘要</text>
+                  <rect x="300" y="56" width="88" height="5" rx="2.5" fill="#CBD5E1" />
+                  <rect x="300" y="65" width="66" height="5" rx="2.5" fill="#E2E8F0" />
+                </g>
+
+                <!-- 右下浮動小卡：金流物流 API 串接 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-1.5 group-hover:translate-y-1">
+                  <rect x="290" y="96" width="110" height="56" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="300" y="106" width="34" height="16" rx="5" fill="#151821" />
+                  <text x="317" y="117" text-anchor="middle" fill="#FFFFFF"
+                    font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="8">API</text>
+                  <text x="340" y="117" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8">自動對帳</text>
+                  <text x="300" y="136" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">發票辨識與金流串接</text>
+                </g>
+              </svg>
+            </div>
+
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-[11px] font-bold text-blue-600 shadow-2xs mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+              <span>企業中控與 AI 自動化</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-[1.65rem] font-black text-ink tracking-tight leading-snug mb-5">
+              人工智慧管理化<br />
+              <span class="bg-gradient-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">系統與營運整合</span>
+            </h3>
+
+            <ul class="space-y-3 text-xs sm:text-[13px] text-slateText leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span>
+                <span>LINE / 官網 24 小時智能客服機器人</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span>
+                <span>員工內部規章與報價資料一問即答</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span>
+                <span>自動整理客戶詢問、生成報價與會議摘要</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span>
+                <span>多角色階級權限與獨立營運管理後台</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span>
+                <span>自動對帳、發票辨識與金流物流 API 串接</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span>
+                <span>營運數據即時報表與異動稽核紀錄</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-blue-900/10">
+            <button type="button" onclick="chooseServiceAndScroll('人工智慧管理化系統與營運整合')"
+              class="w-full py-2.5 px-4 rounded-xl bg-white/85 hover:bg-ink text-ink hover:text-white text-xs font-bold transition-all flex items-center justify-between shadow-2xs">
+              <span>諮詢此項目功能</span>
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </button>
+          </div>
         </div>
+
+        <!-- 卡片五：虛擬包與虛擬機隔離封裝 -->
+        <div class="arch-card arch-theme-coral p-7 sm:p-8 flex flex-col justify-between reveal-up group"
+          style="transition-delay: 70ms;">
+          <div>
+            <!-- 頂部虛擬包隔離與整機映像封裝互動視覺區（珊瑚紅暖橙企業容器視覺） -->
+            <div class="w-full h-44 rounded-2xl mb-5 relative overflow-hidden border border-white/90 shadow-inner"
+              style="background: radial-gradient(circle at 25% 20%, rgba(254, 205, 211, 0.78) 0%, rgba(254, 215, 170, 0.52) 55%, rgba(255, 255, 255, 0.88) 100%);">
+              <svg viewBox="0 0 420 185" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="vmCoralGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#E11D48" />
+                    <stop offset="100%" stop-color="#F97316" />
+                  </linearGradient>
+                </defs>
+
+                <!-- 動態連線脈衝軌道 -->
+                <g stroke="#FB7185" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.55">
+                  <line x1="128" y1="52" x2="152" y2="68" />
+                  <line x1="128" y1="124" x2="152" y2="108" />
+                  <line x1="292" y1="52" x2="268" y2="68" />
+                  <line x1="292" y1="124" x2="268" y2="108" />
+                </g>
+
+                <!-- 中央虛擬機與雙層容器架構核心 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.03]">
+                  <rect x="146" y="18" width="128" height="148" rx="18" fill="rgba(255,255,255,0.96)" stroke="#FFFFFF"
+                    stroke-width="2" />
+                  <!-- 雙層堆疊伺服器艙體 -->
+                  <rect x="164" y="30" width="92" height="30" rx="8" fill="url(#vmCoralGrad)" />
+                  <circle cx="177" cy="45" r="3.5" fill="#FFFFFF" />
+                  <circle cx="187" cy="45" r="3.5" fill="rgba(255,255,255,0.6)" />
+                  <rect x="202" y="42" width="42" height="6" rx="3" fill="rgba(255,255,255,0.85)" />
+
+                  <rect x="164" y="66" width="92" height="30" rx="8" fill="#1E293B" />
+                  <circle cx="177" cy="81" r="3.5" fill="#FB7185" />
+                  <circle cx="187" cy="81" r="3.5" fill="#FDBA74" />
+                  <rect x="202" y="78" width="42" height="6" rx="3" fill="#94A3B8" />
+
+                  <!-- 獨立分身節點標籤 -->
+                  <rect x="160" y="105" width="47" height="19" rx="6" fill="#FFE4E6" />
+                  <text x="183.5" y="117.5" text-anchor="middle" fill="#BE123C"
+                    font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="8">ISO-01</text>
+                  <rect x="213" y="105" width="47" height="19" rx="6" fill="#FFEDD5" />
+                  <text x="236.5" y="117.5" text-anchor="middle" fill="#C2410C"
+                    font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="8">ISO-02</text>
+
+                  <rect x="160" y="132" width="100" height="22" rx="8" fill="url(#vmCoralGrad)" />
+                  <text x="210" y="146" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif"
+                    font-weight="800" font-size="8">獨立簽章 · 環境隔離</text>
+                </g>
+
+                <!-- 左上浮動小卡：雙系統獨立簽章 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-2.5 group-hover:-translate-y-1.5">
+                  <rect x="18" y="24" width="112" height="56" rx="14" fill="rgba(255,255,255,0.94)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <circle cx="38" cy="45" r="9" fill="#FFE4E6" />
+                  <circle cx="38" cy="45" r="4" fill="#E11D48" />
+                  <text x="53" y="44" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8.5">雙系統簽章</text>
+                  <text x="53" y="55" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">獨立識別封裝交付</text>
+                  <rect x="28" y="65" width="90" height="5" rx="2.5" fill="#F43F5E" opacity="0.22" />
+                  <rect x="28" y="65" width="76" height="5" rx="2.5" fill="#E11D48" />
+                </g>
+
+                <!-- 左下浮動小卡：多渠道批量產出 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-2 group-hover:translate-y-1.5">
+                  <rect x="22" y="96" width="108" height="56" rx="14" fill="rgba(255,255,255,0.94)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="32" y="106" width="38" height="16" rx="5" fill="#FFEDD5" />
+                  <text x="51" y="117" text-anchor="middle" fill="#C2410C" font-family="'Noto Sans TC', sans-serif"
+                    font-weight="800" font-size="7.5">多渠道</text>
+                  <text x="76" y="117" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8">分身版本</text>
+                  <text x="32" y="136" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">商店上架送審協助</text>
+                </g>
+
+                <!-- 右上浮動小卡：整機映像打包 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-2.5 group-hover:-translate-y-1.5">
+                  <rect x="290" y="24" width="112" height="56" rx="14" fill="rgba(255,255,255,0.94)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="300" y="34" width="36" height="16" rx="5" fill="#1E293B" />
+                  <text x="318" y="45" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif"
+                    font-weight="800" font-size="8">VM</text>
+                  <text x="342" y="45" fill="#1E293B" font-family="'Noto Sans TC', sans-serif" font-weight="700"
+                    font-size="8">整機映像檔</text>
+                  <rect x="300" y="56" width="90" height="5" rx="2.5" fill="#FED7AA" />
+                  <rect x="300" y="65" width="72" height="5" rx="2.5" fill="#F97316" />
+                </g>
+
+                <!-- 右下浮動小卡：私有雲一鍵還原 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-2 group-hover:translate-y-1.5">
+                  <rect x="290" y="96" width="112" height="56" rx="14" fill="rgba(255,255,255,0.94)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <circle cx="310" cy="117" r="10" fill="#FFE4E6" />
+                  <path d="M 306 117 A 4 4 0 1 1 313 120" fill="none" stroke="#E11D48" stroke-width="2"
+                    stroke-linecap="round" />
+                  <text x="326" y="116" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8.5">一鍵還原</text>
+                  <text x="326" y="127" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">私有雲快速遷移</text>
+                </g>
+              </svg>
+            </div>
+
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 text-[11px] font-bold text-rose-600 shadow-2xs mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+              <span>多渠道環境交付</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-[1.65rem] font-black text-ink tracking-tight leading-snug mb-5">
+              虛擬包與<br />
+              <span class="bg-gradient-to-r from-rose-600 to-orange-500 bg-clip-text text-transparent">虛擬機隔離封裝</span>
+            </h3>
+
+            <ul class="space-y-3 text-xs sm:text-[13px] text-slateText leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>
+                <span>雙系統獨立識別簽章封裝</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>
+                <span>多渠道分身版本批量產出</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>
+                <span>商店上架配置與送審協助</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>
+                <span>伺服器整機映像檔打包</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>
+                <span>私有雲一鍵還原與快速遷移</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>
+                <span>獨立容器網路與環境隔離</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-rose-900/10">
+            <button type="button" onclick="chooseServiceAndScroll('虛擬包與虛擬機隔離封裝')"
+              class="w-full py-2.5 px-4 rounded-xl bg-white/85 hover:bg-ink text-ink hover:text-white text-xs font-bold transition-all flex items-center justify-between shadow-2xs">
+              <span>諮詢此項目功能</span>
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 卡片六：主動式資安與高可用維運 -->
+        <div class="arch-card arch-theme-mint p-7 sm:p-8 flex flex-col justify-between reveal-up group"
+          style="transition-delay: 140ms;">
+          <div>
+            <!-- 頂部資安防護與月度巡檢互動視覺區 -->
+            <div class="w-full h-44 rounded-2xl mb-5 relative overflow-hidden border border-white/90 shadow-inner"
+              style="background: radial-gradient(circle at 25% 20%, rgba(167, 243, 208, 0.72) 0%, rgba(209, 250, 229, 0.52) 55%, rgba(255, 255, 255, 0.85) 100%);">
+              <svg viewBox="0 0 420 185" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="shieldCoreGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#10B981" />
+                    <stop offset="100%" stop-color="#059669" />
+                  </linearGradient>
+                </defs>
+
+                <!-- 中央資安盾牌與系統健康度主卡 -->
+                <g class="transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+                  <rect x="148" y="18" width="124" height="148" rx="18" fill="rgba(255,255,255,0.94)" stroke="#FFFFFF"
+                    stroke-width="2" />
+                  <path d="M 210 32 L 236 42 L 236 66 C 236 83, 224 96, 210 102 C 196 96, 184 83, 184 66 L 184 42 Z"
+                    fill="url(#shieldCoreGrad)" />
+                  <path d="M 201 66 L 207 72 L 220 59" fill="none" stroke="#FFFFFF" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="210" y="121" text-anchor="middle" fill="#065F46" font-family="'Noto Sans TC', sans-serif"
+                    font-weight="900" font-size="10">系統安全防護中</text>
+                  <rect x="164" y="132" width="92" height="22" rx="8" fill="#151821" />
+                  <circle cx="177" cy="143" r="3.5" fill="#34D399" />
+                  <text x="216" y="146" text-anchor="middle" fill="#FFFFFF"
+                    font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="8">99.9% UPTIME</text>
+                </g>
+
+                <!-- 左上浮動小卡：每月健康巡檢 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-2 group-hover:-translate-y-1">
+                  <rect x="22" y="24" width="112" height="58" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <circle cx="43" cy="46" r="10" fill="#D1FAE5" />
+                  <path d="M 39 46 L 42 49 L 48 43" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <text x="59" y="45" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8.5">每月健康巡檢</text>
+                  <text x="59" y="56" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">資安漏洞定期修補</text>
+                  <rect x="34" y="66" width="88" height="5" rx="2.5" fill="#10B981" opacity="0.25" />
+                  <rect x="34" y="66" width="76" height="5" rx="2.5" fill="#10B981" />
+                </g>
+
+                <!-- 左下浮動小卡：防惡意爬蟲 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:-translate-x-1.5 group-hover:translate-y-1">
+                  <rect x="26" y="96" width="108" height="58" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="36" y="106" width="42" height="16" rx="5" fill="#FEE2E2" />
+                  <text x="57" y="117" text-anchor="middle" fill="#DC2626" font-family="'Noto Sans TC', sans-serif"
+                    font-weight="800" font-size="7.5">已攔截</text>
+                  <text x="84" y="117" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8">防爬蟲</text>
+                  <text x="36" y="136" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">阻擋異常流量與攻擊</text>
+                </g>
+
+                <!-- 右上浮動小卡：SSL 與防竄改 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-2 group-hover:-translate-y-1">
+                  <rect x="286" y="24" width="112" height="58" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="298" y="34" width="38" height="16" rx="5" fill="#CCFBF1" />
+                  <text x="317" y="45" text-anchor="middle" fill="#0F766E" font-family="'Plus Jakarta Sans', sans-serif"
+                    font-weight="800" font-size="8">SSL</text>
+                  <text x="342" y="45" fill="#1E293B" font-family="'Noto Sans TC', sans-serif" font-weight="700"
+                    font-size="8">加密防竄改</text>
+                  <rect x="298" y="56" width="88" height="5" rx="2.5" fill="#CBD5E1" />
+                  <rect x="298" y="65" width="66" height="5" rx="2.5" fill="#E2E8F0" />
+                </g>
+
+                <!-- 右下浮動小卡：24/7 主機監控 -->
+                <g
+                  class="transition-transform duration-500 ease-out group-hover:translate-x-1.5 group-hover:translate-y-1">
+                  <rect x="286" y="96" width="112" height="58" rx="14" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <path d="M 298 124 L 308 124 L 313 114 L 319 133 L 325 120 L 330 124 L 340 124" fill="none"
+                    stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="346" y="122" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800"
+                    font-size="8.5">24/7 監控</text>
+                  <text x="346" y="133" fill="#64748B" font-family="'Noto Sans TC', sans-serif" font-weight="600"
+                    font-size="7.5">異地快照備份</text>
+                </g>
+              </svg>
+            </div>
+
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-[11px] font-bold text-emerald-700 shadow-2xs mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span>全天候安全護航</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-[1.65rem] font-black text-ink tracking-tight leading-snug mb-4">
+              主動式資安與<br />
+              <span class="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">高可用維運</span>
+            </h3>
+
+            <ul class="space-y-3 text-xs sm:text-[13px] text-slateText leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                <span>每月定期系統健康檢查與資安漏洞修補</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                <span>阻擋惡意爬蟲抓取與異常流量攻擊防護</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                <span>全站 SSL 加密傳輸與程式防竄改機制</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                <span>資料庫每日自動化異地快照備份與一鍵還原</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-emerald-900/10">
+            <button type="button" onclick="chooseServiceAndScroll('主動式資安與高可用維運')"
+              class="w-full py-2.5 px-4 rounded-xl bg-white/85 hover:bg-ink text-ink hover:text-white text-xs font-bold transition-all flex items-center justify-between shadow-2xs">
+              <span>諮詢每月維護與資安防護</span>
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </button>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       區塊三：專案諮詢信箱
+       區塊四：合作品牌專區
+  ====================================================================== -->
+  <section id="portfolio" class="relative z-30 bg-white border-t border-ink/10 py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10">
+      <div class="text-center mb-10">
+        <div
+          class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-warmBg text-[11px] font-bold tracking-widest text-slateText">
+          <span class="w-1.5 h-1.5 rounded-full bg-navy/50"></span>
+          <span>合作品牌</span>
+        </div>
+      </div>
+
+      <!-- 產品服務作品集精緻小卡片網格（三個一排顯示） -->
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 由 JS 動態渲染 11 項實績小卡片 -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       區塊四：合作品牌夥伴專區
+  ====================================================================== -->
+  <section id="partners" class="relative z-30 bg-white border-t border-ink/10 py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10">
+      <div class="text-center mb-10">
+        <div
+          class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-warmBg text-[11px] font-bold tracking-widest text-slateText">
+          <span class="w-1.5 h-1.5 rounded-full bg-navy/50"></span>
+          <span>合作過的夥伴</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-x-8 gap-y-8 items-center justify-items-center">
+
+        <!-- 1. TR 鐵道故事館 -->
+        <a href="https://www.tr.net.tw/" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="TR 鐵道故事館（前往官網）">
+          <svg viewBox="0 0 190 64" class="h-6 w-auto max-w-[115px]" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 52 26 C 42 26, 42 8, 66 8 L 126 8" fill="none" stroke="#EA580C" stroke-width="2.5"
+              stroke-linecap="round" />
+            <path d="M 54 26 C 46 26, 46 13, 66 13 L 122 13" fill="none" stroke="#F97316" stroke-width="2"
+              stroke-linecap="round" />
+            <path d="M 52 26 L 130 26" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" />
+            <text x="95" y="23" text-anchor="middle" fill="#1C1917" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="900" font-style="italic" font-size="16">TR</text>
+            <text x="95" y="45" text-anchor="middle" fill="#1C1917" font-family="'Noto Sans TC', serif"
+              font-weight="700" font-size="15" letter-spacing="3">鐵道故事館</text>
+            <rect x="28" y="51" width="66" height="8" fill="#1C1917" />
+            <text x="61" y="57.2" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="700" font-size="5.2" letter-spacing="0.4">RAILWAY COMPANY</text>
+            <rect x="94" y="51" width="34" height="8" fill="none" stroke="#1C1917" stroke-width="0.8" />
+            <text x="111" y="57.2" text-anchor="middle" fill="#1C1917" font-family="'Noto Sans TC', serif"
+              font-weight="700" font-size="5.2">鐵道故事館</text>
+            <text x="148" y="57.2" text-anchor="middle" fill="#1C1917" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="700" font-size="5.2">SINCE 2001</text>
+          </svg>
+        </a>
+
+        <!-- 2. UJS -->
+        <a href="https://www.ujs.com.tw/" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="UJS（前往官網）">
+          <svg viewBox="0 0 88 54" class="h-5 w-auto max-w-[95px]" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="14" r="4.5" fill="#00529B" />
+            <circle cx="36" cy="14" r="4.5" fill="#00529B" />
+            <path d="M 18 23 L 18 32" stroke="#00529B" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M 36 23 L 36 33 C 36 41, 22 43, 18 38" fill="none" stroke="#00529B" stroke-width="6.5"
+              stroke-linecap="round" />
+            <path d="M 65 16 C 61 11, 50 11, 50 18 C 50 25, 66 24, 66 33 C 66 41, 52 42, 48 37" fill="none"
+              stroke="#00529B" stroke-width="6.5" stroke-linecap="round" />
+            <text x="74" y="15" fill="#00529B" font-family="'Plus Jakarta Sans', sans-serif" font-size="8"
+              font-weight="700">®</text>
+          </svg>
+        </a>
+
+        <!-- 3. PAPAGO! -->
+        <a href="https://www.papagoinc.com/" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="PAPAGO!（前往官網）">
+          <svg viewBox="0 0 148 44" class="h-4.5 w-auto max-w-[110px]" xmlns="http://www.w3.org/2000/svg">
+            <text x="70" y="30" text-anchor="middle" fill="#26292E" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="900" font-style="italic" font-size="22" letter-spacing="0.8">PAPAGO!</text>
+            <text x="135" y="15" fill="#26292E" font-family="'Plus Jakarta Sans', sans-serif" font-size="8"
+              font-weight="700">®</text>
+          </svg>
+        </a>
+
+        <!-- 4. 小川職人 ECOOGAWA -->
+        <a href="https://ogawaeco.com/" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="小川職人 ECOOGAWA（前往官網）">
+          <svg viewBox="0 0 186 56" class="h-6 w-auto max-w-[115px]" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(8, 8)">
+              <rect x="0" y="0" width="40" height="40" fill="#0277BD" />
+              <path d="M 0 0 L 16 0 C 11 13, 21 27, 16 40 L 0 40 Z" fill="#F2D1C2" />
+              <path d="M 16 0 L 29 0 C 24 13, 34 27, 29 40 L 16 40 C 21 27, 11 13, 16 0 Z" fill="#7CC4E8" />
+            </g>
+            <text x="118" y="26" text-anchor="middle" fill="#231815" font-family="'Noto Sans TC', sans-serif"
+              font-weight="500" font-size="16" letter-spacing="6">小川職人</text>
+            <text x="118" y="44" text-anchor="middle" fill="#231815" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="600" font-size="10" letter-spacing="2.2">ECOOGAWA</text>
+          </svg>
+        </a>
+
+        <!-- 5. Air Seat -->
+        <a href="https://airseatliyida.com/" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="Air Seat（前往官網）">
+          <svg viewBox="0 0 164 48" class="h-4.5 w-auto max-w-[110px]" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="14" fill="none" stroke="#9A8669" stroke-width="2.5" />
+            <path d="M 13 8 L 9 40 M 35 8 L 39 40" stroke="#9A8669" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="9" cy="40" r="2.2" fill="#9A8669" />
+            <circle cx="39" cy="40" r="2.2" fill="#9A8669" />
+            <text x="24" y="26.5" text-anchor="middle" fill="#9A8669" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="800" font-style="italic" font-size="6.8">Air Seat</text>
+            <text x="104" y="32" text-anchor="middle" fill="#9A8669" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="800" font-style="italic" font-size="22" letter-spacing="-0.3">Air Seat</text>
+          </svg>
+        </a>
+
+        <!-- 6. 偉能淨水 Since 1992 -->
+        <a href="https://winnerwater.com.tw/" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="偉能淨水 Since 1992（前往官網）">
+          <svg viewBox="0 0 210 56" class="h-6 w-auto max-w-[120px]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="weinengBlue" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1E3A8A" />
+                <stop offset="100%" stop-color="#0284C7" />
+              </linearGradient>
+              <linearGradient id="weinengGreen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22C55E" />
+                <stop offset="100%" stop-color="#65A30D" />
+              </linearGradient>
+            </defs>
+            <path d="M 8 12 L 22 12 L 28 42 L 16 42 Z" fill="url(#weinengBlue)" />
+            <path d="M 28 12 L 42 12 L 48 42 L 36 42 Z" fill="url(#weinengBlue)" />
+            <path d="M 28 12 L 16 42 L 26 42 L 34 22 Z" fill="url(#weinengGreen)" opacity="0.92" />
+            <path d="M 48 24 L 36 42 L 46 42 L 54 28 Z" fill="url(#weinengGreen)" opacity="0.92" />
+            <rect x="49" y="18" width="5" height="4" fill="#65A30D" />
+            <rect x="56" y="13" width="5" height="4" fill="#65A30D" />
+            <rect x="55" y="19" width="5" height="4" fill="#65A30D" />
+            <rect x="62" y="13" width="5" height="4" fill="#65A30D" />
+            <text x="134" y="36" text-anchor="middle" fill="#1D4ED8" font-family="'Noto Sans TC', sans-serif"
+              font-weight="900" font-size="25" letter-spacing="2">偉能淨水</text>
+            <circle cx="136.5" cy="36" r="2.6" fill="#65A30D" />
+            <text x="182" y="47" text-anchor="middle" fill="#1D4ED8" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="600" font-size="7.5">Since 1992</text>
+          </svg>
+        </a>
+
+        <!-- 7. LI+SHINE -->
+        <a href="https://lsgshop.com.tw/" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="LI+SHINE（前往官網）">
+          <svg viewBox="0 0 185 44" class="h-4.5 w-auto max-w-[110px]" xmlns="http://www.w3.org/2000/svg">
+            <text x="26" y="30" text-anchor="middle" fill="#6E6A66" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="600" font-size="24" letter-spacing="3">LI</text>
+            <path d="M 52 13 Q 52 22 61 22 Q 52 22 52 31 Q 52 22 43 22 Q 52 22 52 13 Z" fill="#D4B28C" />
+            <text x="122" y="30" text-anchor="middle" fill="#6E6A66" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="600" font-size="24" letter-spacing="3.5">SHINe</text>
+          </svg>
+        </a>
+
+        <!-- 8. Callaway -->
+        <a href="https://callaway.com.tw/" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="Callaway（前往官網）">
+          <svg viewBox="0 0 140 68" class="h-6.5 w-auto max-w-[100px]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="callawayArc" d="M 16 36 Q 70 12 124 36" fill="none" />
+            </defs>
+            <text fill="#111827" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="20"
+              letter-spacing="0.5">
+              <textPath href="#callawayArc" startOffset="50%" text-anchor="middle">Callaway</textPath>
+            </text>
+            <text x="125" y="34" fill="#111827" font-family="'Plus Jakarta Sans', sans-serif" font-size="6"
+              font-weight="700">®</text>
+            <path d="M 55 41 L 70 59 L 85 41" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <!-- 9. o'rest -->
+        <a href="https://www.orest.com.tw/" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="o'rest 歐瑞思舒眠（前往官網）">
+          <svg viewBox="0 0 145 48" class="h-4.5 w-auto max-w-[100px]" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="27" r="12.5" fill="#1CA9C9" />
+            <path d="M 41 13 C 42 13, 43 16, 40 19" fill="none" stroke="#85878A" stroke-width="3.2"
+              stroke-linecap="round" />
+            <text x="93" y="37" text-anchor="middle" fill="#85878A" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="700" font-size="30" letter-spacing="0.5">rest</text>
+          </svg>
+        </a>
+
+        <!-- 10. ko kozi -->
+        <a href="https://kokozi.com/tw" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="kokozi 智慧互動故事屋（前往官網）">
+          <svg viewBox="0 0 116 54" class="h-5.5 w-auto max-w-[95px]" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M 14 23 C 14 20, 27 8, 30 8 C 33 8, 46 20, 46 23 L 46 42 C 46 45, 44 46, 41 46 L 19 46 C 16 46, 14 45, 14 42 Z"
+              fill="#14531A" />
+            <text x="58" y="25" fill="#14531A" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800"
+              font-size="18" letter-spacing="0.5">ko</text>
+            <text x="58" y="44" fill="#14531A" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800"
+              font-size="18" letter-spacing="0.5">kozi</text>
+          </svg>
+        </a>
+
+        <!-- 11. KÜSSEN -->
+        <a href="https://www.kussenbio.com/" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="葵森 KÜSSEN（前往官網）">
+          <svg viewBox="0 0 156 48" class="h-4.5 w-auto max-w-[105px]" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="43" cy="11" r="1.8" fill="#7D6F63" />
+            <circle cx="51" cy="11" r="1.8" fill="#7D6F63" />
+            <text x="78" y="34" text-anchor="middle" fill="#7D6F63" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="600" font-size="22" letter-spacing="3.5">KUSSEN</text>
+          </svg>
+        </a>
+
+        <!-- 12. masa -->
+        <a href="https://www.masalife.tw/" target="_blank" rel="noopener noreferrer"
+          class="w-full h-10 flex items-center justify-center opacity-75 hover:opacity-100 hover:scale-105 transition-all"
+          title="masa 瑪莎生活科技（前往官網）">
+          <svg viewBox="0 0 116 44" class="h-4.5 w-auto max-w-[95px]" xmlns="http://www.w3.org/2000/svg">
+            <text x="58" y="30" text-anchor="middle" fill="#18181B" font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="800" font-size="24" letter-spacing="1.2">masa</text>
+          </svg>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       區塊五：專案諮詢與評估（極簡漸層互動聯繫專區置於最下方）
   ====================================================================== -->
   <section id="contact" class="relative z-30 bg-warmBg border-t border-ink/10 py-20 sm:py-28">
-    <div class="max-w-4xl mx-auto px-5 sm:px-10">
-      <div class="bg-white rounded-3xl p-7 sm:p-12 shadow-sm reveal-up">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-ink/10">
-          <div>
-            <span class="text-xs font-bold tracking-widest text-slateText">專案諮詢與評估</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1">
-              告訴我們您的需求，最快當日回覆
-            </h2>
-          </div>
-          <div class="w-12 h-12 rounded-full bg-heroBg flex items-center justify-center p-1 shrink-0">
-            <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <text x="110" y="106" text-anchor="middle" fill="#1B2D4F" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="25">Himydream</text>
-              <path d="M 56 121 C 94 113, 134 113, 168 121" fill="none" stroke="#1B2D4F" stroke-width="2.8" stroke-linecap="round" />
-              <text x="110" y="145" text-anchor="middle" fill="#1B2D4F" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="14" letter-spacing="4">studio</text>
-            </svg>
-          </div>
+    <div class="max-w-5xl mx-auto px-5 sm:px-10">
+      <div id="contact-glass-card"
+        class="relative overflow-hidden rounded-[28px] p-8 sm:p-14 border border-white/90 shadow-lg transition-all duration-500 hover:-translate-y-1 hover:shadow-xl reveal-up group"
+        style="background: radial-gradient(circle at 12% 15%, rgba(219, 234, 254, 0.92) 0%, transparent 48%), radial-gradient(circle at 88% 22%, rgba(243, 232, 255, 0.92) 0%, transparent 50%), radial-gradient(circle at 75% 88%, rgba(254, 226, 226, 0.85) 0%, transparent 50%), linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);">
+
+        <!-- 滑鼠移動跟隨高光光暈 -->
+        <div id="contact-spotlight"
+          class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          style="background: radial-gradient(420px circle at var(--cx, 50%) var(--cy, 50%), rgba(255, 255, 255, 0.85), transparent 70%);">
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <a id="contact-email" href="mailto:himydream.studio0220@gmail.com" class="px-8 py-3.5 rounded-full bg-ink hover:bg-navy text-white text-xs font-bold tracking-wider transition-all inline-flex items-center justify-center gap-2 active:scale-95">
-            <span>寄信諮詢專案</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </a>
-          <span class="text-sm text-slateText break-all">himydream.studio0220@gmail.com</span>
+        <!-- 裝飾性浮動柔和光球 -->
+        <div
+          class="pointer-events-none absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-gradient-to-tr from-indigo-300/30 via-pink-200/30 to-sky-200/30 blur-2xl transition-transform duration-700 group-hover:scale-125">
+        </div>
+
+        <div class="relative z-10">
+          <!-- 上半部：左側標題 + 右側品牌 LOGO -->
+          <div class="flex items-start justify-between gap-6 pb-8 sm:pb-10 border-b border-ink/10">
+            <div>
+              <span class="text-xs sm:text-sm font-bold tracking-widest text-slateText block mb-2.5">專案諮詢與評估</span>
+              <h2 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-black text-ink tracking-tight leading-tight">
+                告訴我們您的需求，最快當日回覆
+              </h2>
+            </div>
+
+            <!-- 品牌 LOGO 圓形徽章 -->
+            <div
+              class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/95 shadow-sm border border-white flex items-center justify-center p-1.5 shrink-0 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105">
+              <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"
+                aria-label="Himydream studio">
+                <circle cx="110" cy="110" r="106" fill="#F4F6FA" />
+                <text x="110" y="106" text-anchor="middle" fill="#1B2D4F" font-family="'Plus Jakarta Sans', sans-serif"
+                  font-weight="800" font-size="25" letter-spacing="-0.5">
+                  Himydream
+                </text>
+                <path d="M 56 121 C 94 113, 134 113, 168 121" fill="none" stroke="#1B2D4F" stroke-width="2.8"
+                  stroke-linecap="round" />
+                <text x="110" y="145" text-anchor="middle" fill="#1B2D4F" font-family="'Plus Jakarta Sans', sans-serif"
+                  font-weight="600" font-size="14" letter-spacing="4">
+                  studio
+                </text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 已點選服務項目動態提示膠囊 -->
+          <div id="selected-inquiry-bar"
+            class="hidden mt-6 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-md border border-indigo-500/15 text-xs">
+            <div class="flex items-center gap-2 text-ink font-bold">
+              <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+              <span>已為您帶入諮詢主題：<span id="selected-inquiry-text" class="text-navy"></span></span>
+            </div>
+            <button type="button" onclick="clearInquiryTopic()"
+              class="text-slateText hover:text-ink font-semibold underline">
+              清除
+            </button>
+          </div>
+
+          <!-- 下半部：左側深藍寄信按鈕 + 右側一鍵複製信箱 -->
+          <div class="pt-8 sm:pt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <a id="mailto-cta-btn"
+              href="mailto:himydream.studio0220@gmail.com?subject=%E5%B0%88%E6%A1%88%E8%AB%AE%E8%A9%A2%E8%88%87%E8%A9%95%E4%BC%B0%20-%20Himydream%20studio"
+              class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-navy hover:bg-ink text-white text-sm font-bold tracking-wide shadow-md hover:shadow-lg transition-all duration-300 active:scale-95 group/btn">
+              <span>寄信諮詢專案</span>
+              <span
+                class="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">↗</span>
+            </a>
+
+            <button type="button" onclick="copyStudioEmail()"
+              class="group/mail inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/70 hover:bg-white border border-ink/5 text-slateText hover:text-ink text-sm sm:text-base font-medium transition-all cursor-pointer">
+              <span id="email-copy-text" class="tracking-tight">himydream.studio0220@gmail.com</span>
+              <i data-lucide="copy" class="w-4 h-4 opacity-50 group-hover/mail:opacity-100 transition-opacity"></i>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -689,20 +1597,23 @@
 
   <!-- 頁尾 -->
   <footer class="relative z-30 bg-white border-t border-ink/10 py-8">
-    <div class="max-w-7xl mx-auto px-5 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateText">
+    <div
+      class="max-w-7xl mx-auto px-5 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateText">
       <div class="flex items-center gap-2.5">
         <span class="font-bold text-ink">Himydream studio</span>
-        <span>© 2026 版權所有</span>
+        <span>@2019 版權所有</span>
       </div>
       <span>應用程式開發 · 虛擬包打包上架 · 官網與後台 · 智能管理系統 · 虛擬機資安維運</span>
     </div>
   </footer>
 
   <script>
-    lucide.createIcons();
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
 
     // =========================================================================
-    // 1. 五大核心業務資料（全中文統一文案 + 100% 還原參考圖的光學配色與立體圖案）
+    // 1. 首屏五大核心服務 3D 卡片堆疊與展開資料
     // =========================================================================
     const services = [
       {
@@ -711,7 +1622,6 @@
         desc: '支援雙系統原生與跨平台開發，打造獨立管理後台與高併發介面串接，完整交付系統架構。',
         expandedTint: 'expanded-tint-01',
         arrowGrad: 'arrow-grad-01',
-        // 還原參考圖 01：斜向排列的紅 -> 橘 -> 黃綠 -> 天藍 -> 寶藍彩虹透光書頁層疊
         expandedArtHTML: `
           <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -737,11 +1647,10 @@
       },
       {
         num: '02',
-        title: '大陸市場虛擬包打包上架',
-        desc: '因應大陸市場 Android 應用商店嚴格的上架審核，提供 APK 內封裝 APK 的虛擬包方案，整合應用封裝、渠道版本配置與上架流程協助，支援企業拓展大陸市場。',
+        title: '虛擬包打包上架',
+        desc: '支援網頁封裝原生外殼、獨立識別配置與環境隔離處理，快速產出多渠道版本並協助雙平台上架。',
         expandedTint: 'expanded-tint-02',
         arrowGrad: 'arrow-grad-02',
-        // 還原參考圖 02：粉紫虹彩全光暈 + 中央珍珠光澤球體 + 右側極簡膠囊節點連線
         expandedArtHTML: `
           <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -756,26 +1665,19 @@
                 <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#A855F7" flood-opacity="0.22"/>
               </filter>
             </defs>
-            <!-- 連接線 -->
             <path d="M 118 148 L 146 148 L 146 66 L 160 66 M 146 112 L 160 112 M 146 158 L 160 158"
               fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.3"/>
             <circle cx="146" cy="66" r="7" fill="rgba(255,255,255,0.65)" stroke="#FFFFFF" stroke-width="1"/>
             <text x="146" y="69.5" text-anchor="middle" fill="#A855F7" font-size="10" font-weight="700">+</text>
-
-            <!-- 右側三個磨砂膠囊標籤 -->
             <rect x="160" y="54" width="64" height="24" rx="12" fill="rgba(255,255,255,0.72)" stroke="#FFFFFF" stroke-width="1"/>
             <circle cx="173" cy="66" r="3.5" fill="#FB7185"/>
             <text x="183" y="70" fill="#6B7280" font-family="'Noto Sans TC', sans-serif" font-size="9.5" font-weight="600">封裝</text>
-
             <rect x="160" y="100" width="64" height="24" rx="12" fill="rgba(255,255,255,0.72)" stroke="#FFFFFF" stroke-width="1"/>
             <circle cx="173" cy="112" r="3.5" fill="#C084FC"/>
             <text x="183" y="116" fill="#6B7280" font-family="'Noto Sans TC', sans-serif" font-size="9.5" font-weight="600">隔離</text>
-
             <rect x="160" y="146" width="64" height="24" rx="12" fill="rgba(255,255,255,0.72)" stroke="#FFFFFF" stroke-width="1"/>
             <circle cx="173" cy="158" r="3.5" fill="#FB923C"/>
             <text x="183" y="162" fill="#6B7280" font-family="'Noto Sans TC', sans-serif" font-size="9.5" font-weight="600">上架</text>
-
-            <!-- 中央珍珠光澤立體球體 -->
             <circle cx="84" cy="148" r="36" fill="url(#pearlOrb)" filter="url(#orbShadow)"/>
             <ellipse cx="73" cy="135" rx="11" ry="6" transform="rotate(-32 73 135)" fill="rgba(255,255,255,0.7)"/>
           </svg>
@@ -783,11 +1685,10 @@
       },
       {
         num: '03',
-        title: 'SEO建置頂級官網',
-        desc: '打造兼具品牌質感與 SEO 搜尋優化的企業官網，整合手機友善設計、網站速度優化與內容管理後台，讓客戶更容易搜尋到您、了解服務並主動洽詢。',
+        title: '官網建置與後台系統',
+        desc: '打造品牌形象官網與客製系統網站，具備全裝置自適應版面、搜尋優化與多角色權限管理後台。',
         expandedTint: 'expanded-tint-03',
         arrowGrad: 'arrow-grad-03',
-        // 還原參考圖 03：半透明磨砂彩虹立體提袋 / 光學容器造型
         expandedArtHTML: `
           <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -807,14 +1708,10 @@
               </linearGradient>
             </defs>
             <g transform="rotate(-12 145 140)">
-              <!-- 提把 -->
               <path d="M 108 78 C 108 26, 174 26, 174 78" fill="none" stroke="url(#bagHandle)" stroke-width="7" stroke-linecap="round"/>
               <path d="M 118 82 C 118 36, 180 36, 180 82" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="4" stroke-linecap="round"/>
-              <!-- 側面折疊面 -->
               <polygon points="78,86 102,76 102,222 78,232" fill="url(#bagSide)" stroke="rgba(255,255,255,0.75)" stroke-width="1"/>
-              <!-- 正面磨砂彩虹主體 -->
               <polygon points="102,76 206,76 214,226 102,226" fill="url(#bagBody)" stroke="rgba(255,255,255,0.9)" stroke-width="1.3"/>
-              <!-- 頂部高光邊 -->
               <line x1="102" y1="76" x2="206" y2="76" stroke="#FFFFFF" stroke-width="2"/>
             </g>
           </svg>
@@ -822,11 +1719,10 @@
       },
       {
         num: '04',
-        title: 'AI Agent LLM 調教系統',
-        desc: '結合 RAG 企業知識庫檢索、LLM 調教與 AI Agent 自動化流程，打造專屬 SaaS 應用，支援智能客服、文件問答與營運系統串接，協助團隊提升工作效率。',
+        title: '人工智慧管理系統',
+        desc: '整合企業私有知識庫檢索、智能客服分流與自動化審批流程，無縫串接現有營運資料庫。',
         expandedTint: 'expanded-tint-04',
         arrowGrad: 'arrow-grad-04',
-        // 還原參考圖 04：晴空藍光暈 + 右側斜向半透明磨砂網頁視窗與模組卡片
         expandedArtHTML: `
           <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -836,17 +1732,13 @@
               </linearGradient>
             </defs>
             <g transform="translate(54, 48) skewY(13)">
-              <!-- 主視窗框架 -->
               <rect x="0" y="0" width="185" height="175" rx="18" fill="url(#winGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.6"/>
-              <!-- 頂部控制列 -->
               <circle cx="20" cy="20" r="4" fill="#FFFFFF" opacity="0.9"/>
               <circle cx="33" cy="20" r="4" fill="#FFFFFF" opacity="0.7"/>
               <circle cx="46" cy="20" r="4" fill="#FFFFFF" opacity="0.5"/>
               <line x1="0" y1="36" x2="185" y2="36" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
-              <!-- 左側視覺框 -->
               <rect x="16" y="50" width="64" height="106" rx="10" fill="rgba(255,255,255,0.55)" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
               <text x="48" y="88" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="18">AI</text>
-              <!-- 右側內容橫條 -->
               <rect x="92" y="50" width="76" height="26" rx="7" fill="rgba(255,255,255,0.65)"/>
               <rect x="92" y="86" width="76" height="26" rx="7" fill="rgba(255,255,255,0.5)"/>
               <rect x="92" y="122" width="54" height="22" rx="7" fill="rgba(255,255,255,0.4)"/>
@@ -856,11 +1748,10 @@
       },
       {
         num: '05',
-        title: 'AWS GCP 雲端架設官網',
-        desc: '運用 AWS、GCP 雲端平台部署企業官網與後台系統，整合網域設定、SSL 憑證、雲端資料庫與自動備份，提供資安防護、運作監控及彈性擴充，讓網站穩定營運。',
+        title: '虛擬機打包與資安維運',
+        desc: '將完整系統與後台封裝為標準虛擬機映像檔，支援私有雲一鍵還原、防火牆加固與定期備份監控。',
         expandedTint: 'expanded-tint-05',
         arrowGrad: 'arrow-grad-05',
-        // 還原參考圖 06：暖白至翡翠薄荷流體絲綢光波 + 懸浮透明青綠琉璃球體
         expandedArtHTML: `
           <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -883,12 +1774,9 @@
                 <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#10B981" flood-opacity="0.2"/>
               </filter>
             </defs>
-            <!-- 底部絲綢光波曲線 -->
             <path d="M 0 185 C 65 142, 135 195, 240 128 L 240 240 L 0 240 Z" fill="url(#silkWave1)"/>
             <path d="M 20 205 C 95 162, 165 208, 240 155 L 240 240 L 20 240 Z" fill="url(#silkWave2)"/>
             <path d="M 0 198 C 80 156, 150 202, 240 142" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
-
-            <!-- 右側懸浮青綠琉璃球體 -->
             <circle cx="158" cy="112" r="34" fill="url(#mintOrb)" filter="url(#mintShadow)"/>
             <ellipse cx="147" cy="99" rx="10" ry="5.5" transform="rotate(-30 147 99)" fill="rgba(255,255,255,0.78)"/>
           </svg>
@@ -896,68 +1784,51 @@
       }
     ];
 
-    // =========================================================================
-    // 2. 生成 5 張光學漸層立體卡片（無白邊、全中文、堆疊與展開皆呈現細膩光學質感）
-    // =========================================================================
     const deckStage = document.getElementById('deck-stage');
     const cards = [];
 
-    const serviceOrder = ['01', '03', '04', '05', '02'];
-    const orderedServices = serviceOrder.map((num, index) => ({
-      ...services.find(service => service.num === num),
-      num: String(index + 1).padStart(2, '0'),
-    }));
+    if (deckStage) {
+      services.forEach((srv) => {
+        const el = document.createElement('div');
+        el.className = `service-card ${srv.expandedTint} select-none group`;
 
-    orderedServices.forEach((srv) => {
-      const el = document.createElement('button');
-      el.type = 'button';
-      el.className = `service-card ${srv.expandedTint} select-none group`;
-
-      el.innerHTML = `
-        <div class="w-full h-full relative overflow-hidden flex flex-col justify-between p-6 sm:p-7">
-
-          <!-- 右側 3D 磨砂光學玻璃圖案（參考圖同款） -->
-          <div class="service-art absolute right-0 bottom-0 w-[62%] h-[92%] pointer-events-none transition-transform duration-500 group-hover:scale-105">
-            ${srv.expandedArtHTML}
+        el.innerHTML = `
+          <div class="w-full h-full relative overflow-hidden flex flex-col justify-between p-6 sm:p-7">
+            <div class="absolute right-0 bottom-0 w-[62%] h-[92%] pointer-events-none transition-transform duration-500 group-hover:scale-105">
+              ${srv.expandedArtHTML}
+            </div>
+            <div class="relative z-10 max-w-[66%]">
+              <span class="text-xs font-bold text-slateText block mb-2.5">${srv.num}</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-ink tracking-tight whitespace-nowrap mb-2.5">
+                ${srv.title}
+              </h3>
+              <p class="card-desc text-xs sm:text-[13px] text-slateText leading-relaxed transition-opacity duration-200">
+                ${srv.desc}
+              </p>
+            </div>
+            <div class="relative z-10 mt-3">
+              <span class="w-9 h-9 rounded-full ${srv.arrowGrad} text-white inline-flex items-center justify-center text-sm font-bold shadow-sm transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </div>
           </div>
+        `;
 
-          <!-- 左側統一純中文排版（編號 + 單行主標 + 精簡說明） -->
-          <div class="service-copy relative z-10 max-w-[66%]">
-            <span class="service-number text-xs font-bold text-slateText block mb-2.5">${srv.num}</span>
-            <h3 class="text-lg sm:text-xl font-extrabold text-ink tracking-tight whitespace-nowrap mb-2.5">
-              ${srv.title}
-            </h3>
-            <p class="card-desc text-xs sm:text-[13px] text-slateText leading-relaxed transition-opacity duration-200">
-              ${srv.desc}
-            </p>
-          </div>
+        el.addEventListener('click', () => {
+          if (currentP < 0.55) {
+            scrollToDeck(0.88);
+          } else {
+            chooseServiceAndScroll(`${srv.num} ${srv.title}`);
+          }
+        });
 
-          <!-- 左下角圓形漸層箭頭按鈕（依各卡片色系搭配漸層） -->
-          <div class="service-action-row relative z-10 mt-3">
-            <span class="service-action w-9 h-9 rounded-full ${srv.arrowGrad} text-white inline-flex items-center justify-center text-sm font-bold shadow-sm transition-transform duration-300 group-hover:translate-x-1">
-              <span class="service-action-label">諮詢這項服務</span><span aria-hidden="true">→</span>
-            </span>
-          </div>
-
-        </div>
-      `;
-
-      el.addEventListener('click', () => {
-        if (window.matchMedia('(max-width: 767px)').matches) {
-          chooseServiceAndScroll(`${srv.num} ${srv.title}`);
-        } else if (currentP < 0.55) {
-          scrollToDeck(0.88);
-        } else {
-          chooseServiceAndScroll(`${srv.num} ${srv.title}`);
-        }
+        deckStage.appendChild(el);
+        cards.push(el);
       });
-
-      deckStage.appendChild(el);
-      cards.push(el);
-    });
+    }
 
     // =========================================================================
-    // 3. 60fps 滾動驅動引擎：首屏 3D 扇形堆疊 -> 滾動平滑展開成雙排服務網格
+    // 2. 60fps 滾動驅動引擎：首屏 3D 扇形堆疊 -> 滾動平滑展開成雙排服務網格
     // =========================================================================
     const scrollSection = document.getElementById('deck-scroll-section');
     const heroFooter = document.getElementById('hero-editorial-footer');
@@ -965,36 +1836,6 @@
     const cornerDeco = document.getElementById('corner-deco-cards');
     const scrollLineBar = document.getElementById('scroll-line-bar');
     const bgWatermark = document.getElementById('bg-watermark');
-    const navBtnStack = document.getElementById('nav-btn-stack');
-    const navBtnExpand = document.getElementById('nav-btn-expand');
-
-    const navigationItems = [
-      navBtnStack,
-      navBtnExpand,
-      document.getElementById('nav-btn-work'),
-      document.getElementById('nav-btn-architecture'),
-    ];
-    const workSection = document.getElementById('work');
-    const architectureSection = document.getElementById('architecture');
-    const contactSection = document.getElementById('contact');
-
-    function updateNavigation() {
-      const marker = 160;
-      let activeIndex = currentP > 0.5 ? 1 : 0;
-      if (workSection.getBoundingClientRect().top <= marker) activeIndex = 2;
-      if (architectureSection.getBoundingClientRect().top <= marker) activeIndex = 3;
-      if (contactSection.getBoundingClientRect().top <= marker) activeIndex = -1;
-
-      navigationItems.forEach((item, index) => {
-        const active = index === activeIndex;
-        item.classList.toggle('bg-ink', active);
-        item.classList.toggle('text-white', active);
-        item.classList.toggle('text-slateText', !active);
-        item.classList.toggle('hover:text-ink', !active);
-        if (active) item.setAttribute('aria-current', 'location');
-        else item.removeAttribute('aria-current');
-      });
-    }
 
     let targetP = 0;
     let currentP = 0;
@@ -1007,6 +1848,7 @@
     });
 
     function onScrollCalc() {
+      if (!scrollSection) return;
       const rect = scrollSection.getBoundingClientRect();
       const maxScroll = rect.height - window.innerHeight;
       if (maxScroll <= 0) return;
@@ -1016,7 +1858,6 @@
 
     window.addEventListener('scroll', onScrollCalc, { passive: true });
     window.addEventListener('resize', onScrollCalc);
-    window.addEventListener('scroll', updateNavigation, { passive: true });
     onScrollCalc();
 
     function easeOutQuart(t) {
@@ -1028,12 +1869,6 @@
     }
 
     function renderLoop() {
-      if (window.matchMedia('(max-width: 767px)').matches) {
-        document.body.style.backgroundColor = '#ffffff';
-        requestAnimationFrame(renderLoop);
-        return;
-      }
-
       currentP += (targetP - currentP) * 0.11;
       if (Math.abs(targetP - currentP) < 0.0005) currentP = targetP;
 
@@ -1041,139 +1876,754 @@
       const vw = window.innerWidth;
       const isMobile = vw < 768;
 
-      scrollLineBar.style.width = `${currentP * 100}%`;
+      if (scrollLineBar) scrollLineBar.style.width = `${currentP * 100}%`;
 
-      // 背景色平滑過渡：首屏圖二冷灰銀 (#ECEFF4) -> 展開後圖三溫潤暖白 (#F6F4F0)
       const r = Math.round(lerp(236, 246, p));
       const g = Math.round(lerp(239, 244, p));
       const b = Math.round(lerp(244, 240, p));
       document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
 
-      updateNavigation();
-
-      // 首屏大標題與右下角漂浮卡片裝飾平滑退場
-      heroFooter.style.opacity = Math.max(0, 1 - currentP * 2.6);
-      heroFooter.style.transform = `translateY(${currentP * 28}px)`;
+      if (heroFooter) {
+        heroFooter.style.opacity = Math.max(0, 1 - currentP * 2.6);
+        heroFooter.style.transform = `translateY(${currentP * 28}px)`;
+      }
 
       if (cornerDeco) {
         cornerDeco.style.opacity = Math.max(0, 1 - currentP * 2.4);
         cornerDeco.style.transform = `translate(${currentP * 60}px, ${currentP * 60}px)`;
       }
 
-      // 展開後頂部雙欄標題淡入
-      const headerOpacity = Math.max(0, (currentP - 0.52) / 0.48);
-      expandedHeader.style.opacity = headerOpacity;
-      expandedHeader.style.transform = `translateY(${(1 - headerOpacity) * 10}px)`;
+      if (expandedHeader) {
+        const headerOpacity = Math.max(0, (currentP - 0.52) / 0.48);
+        expandedHeader.style.opacity = headerOpacity;
+        expandedHeader.style.transform = `translateY(${(1 - headerOpacity) * 10}px)`;
+      }
 
       if (bgWatermark) {
         bgWatermark.style.opacity = Math.max(0, 1 - currentP * 2);
       }
 
-      const stageRect = deckStage.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const cx = stageRect.width / 2;
-      const cy = stageRect.height / 2;
+      if (deckStage && cards.length > 0) {
+        const stageRect = deckStage.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const cx = stageRect.width / 2;
+        const cy = stageRect.height / 2;
 
-      cards.forEach((card, i) => {
-        // --- A. 堆疊態 (p = 0)：整體往下移，避免遮擋頂部導覽列 ---
-        const stackW = isMobile ? 255 : 330;
-        const stackH = isMobile ? 168 : 210;
-        const stackOffX = (i - 2) * (isMobile ? 24 : 56);
-        const stackOffY = (isMobile ? -32 : -36) + (i - 2) * (isMobile ? 12 : 16);
-        const stackRZ = -16 + i * 7;
-        const stackRX = 22;
-        const stackRY = -15 + i * 3;
-        const stackScale = 1 - Math.abs(i - 2) * 0.02;
+        cards.forEach((card, i) => {
+          // 初始狀態（截圖 9.54.28）：五張卡片在畫面中央疊成一把扇形卡片組，中間卡片 03 置頂
+          let stackW, stackH, stackX, stackY, stackRZ, stackRX, stackRY, stackScale;
 
-        // --- B. 展開態 (p = 1)：整體基準線再往下移，留出更充足上方標題間距 ---
-        let expW, expH, expX, expY;
+          if (isMobile) {
+            stackW = Math.min(280, stageRect.width - 68);
+            stackH = 195;
+            const offsetIdx = i - 2; // -2, -1, 0, 1, 2
+            stackX = cx - stackW / 2 + offsetIdx * 16;
+            stackY = Math.max(24, cy - stackH / 2 - 48 + Math.abs(offsetIdx) * 4);
+            stackRZ = offsetIdx * 4.5;
+            stackRX = 6;
+            stackRY = offsetIdx * 3;
+            stackScale = 1 - Math.abs(offsetIdx) * 0.025;
+          } else {
+            stackW = 340;
+            stackH = 225;
+            const offsetIdx = i - 2; // -2, -1, 0, 1, 2
+            stackX = cx - stackW / 2 + offsetIdx * 46;
+            stackY = Math.max(26, cy - stackH / 2 - 42 + Math.abs(offsetIdx) * 6);
+            stackRZ = offsetIdx * 5.2;
+            stackRX = 8;
+            stackRY = offsetIdx * 3.5;
+            stackScale = 1 - Math.abs(offsetIdx) * 0.022;
+          }
 
-        if (isMobile) {
-          const row = i < 2 ? 0 : 1;
-          const col = i < 2 ? i : i - 2;
-          const cols = row === 0 ? 2 : 3;
-          const gap = 8;
-          expW = Math.floor((stageRect.width - gap * (cols - 1)) / cols);
-          expH = Math.max(210, Math.min(245, Math.floor((vh - 245) / 2)));
-          const rowW = cols * expW + (cols - 1) * gap;
-          expX = cx - rowW / 2 + col * (expW + gap);
-          const gridCenterY = (vh - 110) / 2 + 44;
-          expY = row === 0 ? gridCenterY - expH - 4 : gridCenterY + 4;
-        } else {
-          const row = i < 3 ? 0 : 1;
-          const col = i < 3 ? i : i - 3;
-          const cols = row === 0 ? 3 : 2;
-          const gap = 22;
-          expW = Math.min(390, Math.floor((stageRect.width - gap * 2) / 3));
-          expH = Math.max(225, Math.min(258, Math.floor((vh - 260) / 2)));
-          const rowW = cols * expW + (cols - 1) * gap;
-          expX = cx - rowW / 2 + col * (expW + gap);
-          const gridCenterY = (vh - 110) / 2 + 54;
-          expY = row === 0 ? gridCenterY - expH - 11 : gridCenterY + 11;
-        }
+          // 滾動展開後（截圖 9.53.06）：整齊展開成上三下二雙排服務卡片網格
+          let expW, expH, expX, expY;
+          if (isMobile) {
+            expW = Math.min(340, stageRect.width - 16);
+            expH = Math.min(130, (stageRect.height - 96) / 5);
+            expX = (stageRect.width - expW) / 2;
+            expY = 76 + i * (expH + 8);
+          } else {
+            const gapX = 24;
+            const gapY = 24;
+            const maxCardW = (stageRect.width - gapX * 2) / 3;
+            expW = Math.min(395, maxCardW);
+            const maxCardH = (stageRect.height - 140 - gapY) / 2;
+            expH = Math.max(210, Math.min(255, maxCardH));
 
-        const curW = lerp(stackW, expW, p);
-        const curH = lerp(stackH, expH, p);
-        const startX = cx - stackW / 2 + stackOffX;
-        const startY = cy - stackH / 2 + stackOffY;
+            if (i < 3) {
+              const rowW = expW * 3 + gapX * 2;
+              const startX = (stageRect.width - rowW) / 2;
+              expX = startX + i * (expW + gapX);
+              expY = 122;
+            } else {
+              const rowW = expW * 2 + gapX;
+              const startX = (stageRect.width - rowW) / 2;
+              expX = startX + (i - 3) * (expW + gapX);
+              expY = 122 + expH + gapY;
+            }
+          }
 
-        const curX = lerp(startX, expX, p);
-        const curY = lerp(startY, expY, p);
+          const curW = lerp(stackW, expW, p);
+          const curH = lerp(stackH, expH, p);
+          const curX = lerp(stackX, expX, p) + (1 - p) * pointerX * (8 + i * 2);
+          const curY = lerp(stackY, expY, p) + (1 - p) * pointerY * (5 + i * 1.5);
+          const curRZ = lerp(stackRZ, 0, p);
+          const curRX = lerp(stackRX, 0, p) - (1 - p) * pointerY * 3;
+          const curRY = lerp(stackRY, 0, p) + (1 - p) * pointerX * 4;
+          const curScale = lerp(stackScale, 1, p);
 
-        const tiltFactor = 1 - p * 0.85;
-        const mTiltY = pointerX * 6 * tiltFactor;
-        const mTiltX = -pointerY * 4 * tiltFactor;
+          card.style.width = `${curW}px`;
+          card.style.height = `${curH}px`;
+          card.style.left = `${curX}px`;
+          card.style.top = `${curY}px`;
+          // 扇形疊合時讓中間卡片 03 (i=2) 在最上層，展開後恢復 01->05 順序
+          const centerPriority = 20 - Math.abs(i - 2);
+          card.style.zIndex = p < 0.45 ? centerPriority : (12 + i);
+          card.style.transform = `rotateX(${curRX}deg) rotateY(${curRY}deg) rotateZ(${curRZ}deg) scale(${curScale})`;
+          card.style.boxShadow = p < 0.5
+            ? `0 ${18 + (4 - Math.abs(i - 2)) * 5}px ${36 + (4 - Math.abs(i - 2)) * 6}px -12px rgba(21, 24, 33, 0.14)`
+            : `0 16px 36px -14px rgba(21, 24, 33, 0.08)`;
 
-        const curRZ = lerp(stackRZ, 0, p);
-        const curRX = lerp(stackRX, 0, p) + mTiltX;
-        const curRY = lerp(stackRY, 0, p) + mTiltY;
-        const curScale = lerp(stackScale, 1, p);
-
-        card.style.width = `${curW}px`;
-        card.style.height = `${curH}px`;
-        card.style.left = `${curX}px`;
-        card.style.top = `${curY}px`;
-        card.style.zIndex = p > 0.5 ? (10 + i) : (25 - Math.abs(i - 2));
-        card.style.transform = `rotateX(${curRX}deg) rotateY(${curRY}deg) rotateZ(${curRZ}deg) scale(${curScale})`;
-
-        // 陰影從堆疊時厚實的 3D 浮空陰影，平滑過渡為參考圖柔和精緻的貼地微光投影
-        const shadowAlpha = lerp(0.22, 0.06, p);
-        const shadowBlur = lerp(44, 28, p);
-        const shadowOffsetX = lerp(-16, 0, p);
-        const shadowOffsetY = lerp(24, 12, p);
-        card.style.boxShadow = `${shadowOffsetX}px ${shadowOffsetY}px ${shadowBlur}px -8px rgba(21, 24, 33, ${shadowAlpha})`;
-      });
+          const descEl = card.querySelector('.card-desc');
+          if (descEl) {
+            descEl.style.opacity = isMobile ? (p > 0.65 ? '0' : '1') : '1';
+          }
+        });
+      }
 
       requestAnimationFrame(renderLoop);
     }
 
     requestAnimationFrame(renderLoop);
 
-    window.scrollToDeck = function(ratio) {
+    function scrollToDeck(progressRatio) {
+      if (!scrollSection) return;
       const top = scrollSection.offsetTop;
-      const dist = scrollSection.offsetHeight - window.innerHeight;
-      window.scrollTo({ top: top + dist * ratio, behavior: 'smooth' });
-    };
+      const maxScroll = scrollSection.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: top + maxScroll * 0.78 * progressRatio, behavior: 'smooth' });
+    }
 
     // =========================================================================
-    // 4. 滾動進場與服務諮詢連動
+    // 3. 產品服務：11 項 APP 與網站作品集渲染
+    // =========================================================================
+    const portfolioItems = [
+      {
+        title: '乾杯燒肉居酒屋官方網站',
+        category: '品牌官網',
+        type: 'web',
+        platform: 'Responsive Web',
+        desc: '以「大口吃肉痛快乾杯」為品牌精神，介紹和牛燒肉與特色活動，呈現乾杯燒肉居酒屋的餐飲體驗。',
+        bgStyle: 'background: linear-gradient(135deg, #2C120E 0%, #5A1E15 100%);',
+        artHTML: `
+          <div class="relative w-full h-full">
+            <img src="./乾杯燒肉居酒屋官方網站_2.jpg"
+                 alt="乾杯燒肉居酒屋官方網站"
+                 class="w-full h-full object-cover object-center"
+                 onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./乾杯燒肉居酒屋官方網站.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='block';}" />
+            <svg style="display:none;" viewBox="0 0 360 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="220" fill="#2C120E"/>
+              <text x="195" y="96" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="33" letter-spacing="2">大口吃肉</text>
+              <text x="205" y="138" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="33" letter-spacing="2">痛快乾杯！</text>
+              <g transform="translate(0, 174)">
+                <rect x="0" y="0" width="76" height="46" fill="#FACC15"/>
+                <text x="38" y="29" text-anchor="middle" fill="#18181B" font-family="'Noto Sans TC', serif" font-weight="900" font-size="23">乾杯</text>
+                <text x="38" y="40" text-anchor="middle" fill="#18181B" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="6.5">燒肉居酒屋</text>
+              </g>
+            </svg>
+          </div>
+        `,
+        links: [
+          { label: '官方網站', url: 'https://www.kanpaiyakiniku.com.tw/' }
+        ]
+      },
+      {
+        title: '麗文校園書城平台',
+        category: '校園電商',
+        type: 'app',
+        platform: 'iOS / Android',
+        desc: '以 Riverpod 與 Freezed 建構校園書籍訂購與會員購物平台，整合 Firebase 認證、推播通知與雲端圖片儲存。',
+        bgStyle: 'background: linear-gradient(135deg, #4E9488 0%, #63A99D 100%);',
+        artHTML: `
+          <svg viewBox="0 0 360 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(24, 24)">
+              <rect x="34" y="0" width="22" height="22" rx="6" fill="#FFFFFF"/>
+              <text x="45" y="15" text-anchor="middle" fill="#4E9488" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="11">揪</text>
+              <text x="64" y="15" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="12">麗文校園通</text>
+              <rect x="12" y="28" width="128" height="14" rx="7" fill="#FFFFFF"/>
+              <text x="76" y="38" text-anchor="middle" fill="#3D7A70" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="7.5">專屬大學生的電子會員卡</text>
+              <rect x="26" y="54" width="100" height="150" rx="18" fill="#18181B"/>
+              <rect x="30" y="58" width="92" height="142" rx="14" fill="#589E92"/>
+              <rect x="64" y="63" width="24" height="5" rx="2.5" fill="#18181B"/>
+              <rect x="60" y="106" width="32" height="32" rx="9" fill="#FFFFFF"/>
+              <text x="76" y="128" text-anchor="middle" fill="#4E9488" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="17">揪</text>
+            </g>
+            <g transform="translate(184, 20)">
+              <text x="76" y="16" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="13">開學訂購教科書</text>
+              <rect x="30" y="24" width="92" height="13" rx="4" fill="#FACC15"/>
+              <text x="76" y="33" text-anchor="middle" fill="#18181B" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="7.5">各大出版社皆可代訂</text>
+              <rect x="26" y="48" width="100" height="158" rx="18" fill="#18181B"/>
+              <rect x="30" y="52" width="92" height="150" rx="14" fill="#F8FAFC"/>
+              <rect x="64" y="57" width="24" height="5" rx="2.5" fill="#18181B"/>
+              <text x="76" y="74" text-anchor="middle" fill="#1E293B" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="7">建立訂單</text>
+              <rect x="38" y="82" width="76" height="14" rx="3" fill="#E2E8F0"/>
+              <rect x="38" y="102" width="76" height="14" rx="3" fill="#E2E8F0"/>
+              <rect x="38" y="122" width="76" height="14" rx="3" fill="#E2E8F0"/>
+              <rect x="38" y="144" width="76" height="16" rx="4" fill="#4E9488"/>
+            </g>
+          </svg>
+        `,
+        links: [
+          { label: 'App Store', url: 'https://apps.apple.com/tw/app/%E9%BA%97%E6%96%87%E6%A0%A1%E5%9C%92%E9%80%9A2-0/id6612026301' },
+          { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.liwen.app' }
+        ]
+      },
+      {
+        title: 'iQun 智慧光影舒眠',
+        category: '智慧硬體連動',
+        type: 'app',
+        platform: 'iOS / Android',
+        desc: '採用 View–BLoC–Repository 分層架構開發之 Flutter 硬體連動產品，透過 Platform Channels 串接原生硬體通訊層。',
+        bgStyle: 'background: linear-gradient(135deg, #D5D8EE 0%, #E6E7F5 100%);',
+        artHTML: `
+          <svg viewBox="0 0 360 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="14" width="102" height="192" rx="16" fill="#C9CCE6" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="67" y="72" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-style="italic" font-weight="700" font-size="16">i Qun</text>
+            <path d="M 48 138 L 86 138 L 82 162 C 81 168, 53 168, 52 162 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+            <path d="M 55 168 L 79 168" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="67" cy="118" r="2" fill="#FFFFFF" opacity="0.8"/>
+            <circle cx="59" cy="112" r="1.8" fill="#FFFFFF" opacity="0.7"/>
+            <circle cx="75" cy="113" r="1.8" fill="#FFFFFF" opacity="0.7"/>
+            <rect x="129" y="14" width="102" height="192" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <text x="180" y="34" text-anchor="middle" fill="#B49A78" font-family="'Plus Jakarta Sans', sans-serif" font-style="italic" font-weight="700" font-size="12">i Qun</text>
+            <rect x="137" y="44" width="86" height="54" rx="10" fill="#DDE2EE"/>
+            <text x="145" y="57" fill="#334155" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="7.5">喚醒</text>
+            <text x="145" y="74" fill="#1E293B" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="14">15:34</text>
+            <rect x="137" y="104" width="86" height="54" rx="10" fill="#D5E2F8"/>
+            <text x="145" y="117" fill="#334155" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="7.5">舒眠</text>
+            <text x="145" y="134" fill="#1E293B" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="14">16:14</text>
+            <rect x="137" y="165" width="86" height="18" rx="9" fill="#93C5FD"/>
+            <text x="180" y="177" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="7.5">立即啟動舒眠</text>
+            <rect x="242" y="14" width="102" height="192" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <text x="293" y="34" text-anchor="middle" fill="#B49A78" font-family="'Plus Jakarta Sans', sans-serif" font-style="italic" font-weight="700" font-size="12">i Qun</text>
+            <rect x="250" y="44" width="86" height="54" rx="10" fill="#D6E6DF"/>
+            <circle cx="286" cy="64" r="7" fill="#FFFFFF"/>
+            <circle cx="304" cy="64" r="7" fill="#FED7AA"/>
+            <circle cx="322" cy="64" r="7" fill="#FBBF24"/>
+            <rect x="250" y="104" width="86" height="54" rx="10" fill="#DCE4F7"/>
+            <rect x="250" y="165" width="40" height="18" rx="9" fill="#18181B"/>
+            <text x="270" y="177" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="7.5">啟動</text>
+            <rect x="296" y="165" width="40" height="18" rx="9" fill="#94A3B8"/>
+            <text x="316" y="177" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="7.5">停止</text>
+          </svg>
+        `,
+        links: [
+          { label: 'App Store', url: 'https://apps.apple.com/tw/app/iqun/id6479200164' },
+          { label: '募資專案', url: 'https://www.zeczec.com/projects/iqun-led-x' }
+        ]
+      },
+      {
+        title: '寵物領養與協尋平台',
+        category: '公益媒合',
+        type: 'app',
+        platform: 'iOS',
+        desc: '使用 SwiftUI 開發之 iOS 應用，協助毛孩尋找領養家庭並記錄走失協尋資訊。',
+        bgStyle: 'background: linear-gradient(135deg, #F3E8FF 0%, #FCE7F3 100%);',
+        artHTML: `
+          <svg viewBox="0 0 360 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="16" width="98" height="188" rx="15" fill="url(#petFinderGrad)"/>
+            <defs>
+              <linearGradient id="petFinderGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D8B4FE"/>
+                <stop offset="55%" stop-color="#F9A8D4"/>
+                <stop offset="100%" stop-color="#93C5FD"/>
+              </linearGradient>
+            </defs>
+            <path d="M 52 44 L 69 30 L 86 44 L 86 60 L 52 60 Z" fill="#FBBF24"/>
+            <circle cx="69" cy="48" r="8" fill="#FFFFFF"/>
+            <text x="69" y="75" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="10">寵物找爸媽</text>
+            <rect x="30" y="96" width="36" height="32" rx="7" fill="#FDE68A"/>
+            <rect x="72" y="96" width="36" height="32" rx="7" fill="#BAE6FD"/>
+            <rect x="30" y="134" width="36" height="32" rx="7" fill="#FBCFE8"/>
+            <rect x="72" y="134" width="36" height="32" rx="7" fill="#BBF7D0"/>
+            <rect x="131" y="16" width="98" height="188" rx="15" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="1.5"/>
+            <rect x="131" y="16" width="98" height="24" rx="10" fill="#FCE7F3"/>
+            <text x="180" y="31" text-anchor="middle" fill="#BE185D" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="8.5">貓貓領養</text>
+            <rect x="140" y="48" width="80" height="58" rx="8" fill="#F1F5F9"/>
+            <circle cx="180" cy="74" r="14" fill="#CBD5E1"/>
+            <rect x="140" y="114" width="80" height="58" rx="8" fill="#F1F5F9"/>
+            <circle cx="180" cy="140" r="14" fill="#94A3B8"/>
+            <rect x="242" y="16" width="98" height="188" rx="15" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+            <rect x="242" y="16" width="98" height="24" rx="10" fill="#E0F2FE"/>
+            <text x="291" y="31" text-anchor="middle" fill="#0369A1" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="8.5">狗狗領養</text>
+            <rect x="251" y="48" width="80" height="58" rx="8" fill="#FEF3C7"/>
+            <circle cx="291" cy="74" r="14" fill="#F59E0B" opacity="0.65"/>
+            <rect x="251" y="114" width="80" height="58" rx="8" fill="#F1F5F9"/>
+            <circle cx="291" cy="140" r="14" fill="#CBD5E1"/>
+          </svg>
+        `,
+        links: [
+          { label: 'App Store', url: 'https://apps.apple.com/us/app/id6463616454' }
+        ]
+      },
+      {
+        title: 'Switch 遊戲比價神器',
+        category: '跨國比價工具',
+        type: 'web',
+        platform: 'iOS / Android',
+        desc: '以 PHP 排程爬蟲自動蒐集官方價格資料並建立 MySQL 比價服務，搭配原生雙平台客戶端，曾達每月約 1,000 活躍用戶。',
+        bgStyle: 'background: linear-gradient(135deg, #FEE2E2 0%, #F8FAFC 100%);',
+        artHTML: `
+          <svg viewBox="0 0 360 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="16" width="98" height="188" rx="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <rect x="20" y="16" width="98" height="22" rx="8" fill="#E60012"/>
+            <rect x="28" y="46" width="82" height="36" rx="6" fill="#DCFCE7"/>
+            <text x="72" y="61" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="6.5">集合啦！動物森友會</text>
+            <text x="72" y="73" fill="#E60012" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="7">1,499 TW</text>
+            <rect x="28" y="88" width="82" height="36" rx="6" fill="#FCE7F3"/>
+            <text x="72" y="103" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="6.5">Just Dance 舞力全開</text>
+            <text x="72" y="115" fill="#E60012" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="7">966 TW</text>
+            <rect x="28" y="130" width="82" height="36" rx="6" fill="#FEF3C7"/>
+            <text x="72" y="145" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="6.5">煮過頭 2</text>
+            <text x="72" y="157" fill="#E60012" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="7">528 TW</text>
+            <rect x="131" y="16" width="98" height="188" rx="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <rect x="131" y="16" width="98" height="52" rx="10" fill="#1E293B"/>
+            <rect x="131" y="16" width="98" height="18" rx="8" fill="#E60012"/>
+            <text x="180" y="28" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="7">全球 eShop 最低價</text>
+            <text x="142" y="86" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="7">1 南非</text>
+            <text x="218" y="86" text-anchor="end" fill="#E60012" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="7.5">1499 TW</text>
+            <text x="142" y="106" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="7">2 澳大利亞</text>
+            <text x="218" y="106" text-anchor="end" fill="#151821" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="7.5">1538 TW</text>
+            <text x="142" y="126" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="7">3 紐西蘭</text>
+            <text x="218" y="126" text-anchor="end" fill="#151821" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="7.5">1607 TW</text>
+            <text x="142" y="146" fill="#151821" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="7">4 香港</text>
+            <text x="218" y="146" text-anchor="end" fill="#151821" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="7.5">1657 TW</text>
+            <rect x="242" y="16" width="98" height="188" rx="15" fill="#1E293B"/>
+            <rect x="242" y="16" width="98" height="18" rx="8" fill="#E60012"/>
+            <rect x="250" y="76" width="82" height="36" rx="6" fill="#34D399"/>
+            <rect x="250" y="118" width="82" height="36" rx="6" fill="#38BDF8"/>
+            <rect x="250" y="160" width="82" height="32" rx="6" fill="#FBBF24"/>
+          </svg>
+        `,
+        links: [
+          { label: '實機影片', url: 'https://www.youtube.com/watch?v=3mn-q4M4PfI' }
+        ]
+      },
+      {
+        title: '寶貝學英文 BunnyBear',
+        category: '兒童教育互動',
+        type: 'app',
+        platform: 'iOS / Android',
+        desc: '透過可愛角色、聲音與趣味互動，陪孩子從 A 到 Z 開心認識英文字母與發音。',
+        bgStyle: 'background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 55%, #BBF7D0 100%);',
+        artHTML: `
+          <svg viewBox="0 0 360 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="180" cy="208" rx="190" ry="38" fill="#86EFAC"/>
+            <g transform="translate(88, 34)">
+              <rect x="14" y="0" width="16" height="44" rx="8" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="3"/>
+              <rect x="44" y="0" width="16" height="44" rx="8" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="3"/>
+              <circle cx="37" cy="58" r="30" fill="#FFFFFF"/>
+              <circle cx="27" cy="54" r="3.5" fill="#1E293B"/>
+              <circle cx="47" cy="54" r="3.5" fill="#1E293B"/>
+              <circle cx="37" cy="62" r="3" fill="#F472B6"/>
+              <rect x="-8" y="66" width="38" height="44" rx="8" fill="#FFFFFF" stroke="#EC4899" stroke-width="3" transform="rotate(-10 11 88)"/>
+              <text x="11" y="96" text-anchor="middle" fill="#0284C7" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="24" transform="rotate(-10 11 88)">A</text>
+            </g>
+            <g transform="translate(198, 38)">
+              <circle cx="14" cy="26" r="11" fill="#FEF3C7"/>
+              <circle cx="62" cy="26" r="11" fill="#FEF3C7"/>
+              <circle cx="38" cy="54" r="31" fill="#FFFBEB"/>
+              <circle cx="28" cy="50" r="3.5" fill="#1E293B"/>
+              <circle cx="48" cy="50" r="3.5" fill="#1E293B"/>
+              <circle cx="38" cy="59" r="4" fill="#92400E"/>
+              <rect x="48" y="62" width="38" height="44" rx="8" fill="#FFFFFF" stroke="#FACC15" stroke-width="3" transform="rotate(10 67 84)"/>
+              <text x="67" y="92" text-anchor="middle" fill="#E11D48" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="24" transform="rotate(10 67 84)">B</text>
+            </g>
+            <text x="180" y="160" text-anchor="middle" fill="#F59E0B" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="22">Baby</text>
+            <text x="180" y="186" text-anchor="middle" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="21">Learns English</text>
+          </svg>
+        `,
+        links: [
+          { label: 'App Store', url: 'https://apps.apple.com/us/app/bunnybear-english/id6786215177' },
+          { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.himydream.bunnycatch' }
+        ]
+      },
+      {
+        title: '寵物領養紀錄',
+        category: '寵物領養',
+        type: 'app',
+        platform: 'iOS / Android',
+        desc: '尋找等待家的狗狗與貓咪、留意走失寵物消息，也能收藏喜歡的毛孩，記下體重與看診紀錄。',
+        bgStyle: 'background: linear-gradient(135deg, #FBECE9 0%, #F7DFDA 100%);',
+        artHTML: `
+          <svg viewBox="0 0 360 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="285" cy="110" r="128" fill="#F3D3CD" opacity="0.7"/>
+            <g transform="translate(24, 24)">
+              <rect x="0" y="0" width="14" height="14" rx="4" fill="#E5989B"/>
+              <text x="20" y="11" fill="#4A3F3D" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="9">寵物領養紀錄</text>
+              <rect x="0" y="24" width="54" height="12" rx="6" fill="#FFFFFF"/>
+              <text x="27" y="32.5" text-anchor="middle" fill="#B56576" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="6">讓愛，有地方開始</text>
+              <text x="0" y="56" fill="#3D3130" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="16">遇見牠，</text>
+              <text x="0" y="77" fill="#C97B84" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="16">把日子過成我們。</text>
+              <rect x="0" y="138" width="44" height="13" rx="6.5" fill="#FFFFFF"/>
+              <text x="22" y="147" text-anchor="middle" fill="#6D5957" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="5.5">• 領養毛孩</text>
+              <rect x="48" y="138" width="44" height="13" rx="6.5" fill="#FFFFFF"/>
+              <text x="70" y="147" text-anchor="middle" fill="#6D5957" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="5.5">• 走失資訊</text>
+              <rect x="96" y="138" width="44" height="13" rx="6.5" fill="#FFFFFF"/>
+              <text x="118" y="147" text-anchor="middle" fill="#6D5957" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="5.5">• 生活紀錄</text>
+            </g>
+            <g transform="translate(264, 34) rotate(6)">
+              <rect x="0" y="0" width="76" height="156" rx="14" fill="#FFFFFF" stroke="#F3D5D0" stroke-width="2"/>
+              <rect x="8" y="36" width="27" height="44" rx="5" fill="#E7D8D5"/>
+              <rect x="41" y="36" width="27" height="44" rx="5" fill="#D6C2BE"/>
+              <rect x="8" y="86" width="27" height="44" rx="5" fill="#DEC8C3"/>
+              <rect x="41" y="86" width="27" height="44" rx="5" fill="#E5D1CD"/>
+            </g>
+            <g transform="translate(186, 22) rotate(-7)">
+              <rect x="0" y="0" width="84" height="172" rx="16" fill="#FFFFFF" stroke="#F3D5D0" stroke-width="2.5"/>
+              <rect x="9" y="18" width="66" height="44" rx="8" fill="#F9EAE7"/>
+              <circle cx="42" cy="39" r="14" fill="#FFFDFC"/>
+              <circle cx="38" cy="37" r="1.8" fill="#3D3130"/>
+              <circle cx="46" cy="37" r="1.8" fill="#3D3130"/>
+              <text x="12" y="75" fill="#3D3130" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="7">憨氣A小白</text>
+              <rect x="9" y="84" width="66" height="46" rx="8" fill="#FFF8F7" stroke="#F5E1DD" stroke-width="1"/>
+              <text x="14" y="101" fill="#3D3130" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="8.5">8.0 kg</text>
+              <path d="M 16 120 L 32 114 L 48 110 L 66 107" fill="none" stroke="#E07A7E" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="16" cy="120" r="2" fill="#E07A7E"/>
+              <circle cx="32" cy="114" r="2" fill="#E07A7E"/>
+              <circle cx="48" cy="110" r="2" fill="#E07A7E"/>
+              <circle cx="66" cy="107" r="2" fill="#E07A7E"/>
+            </g>
+          </svg>
+        `,
+        links: [
+          { label: 'App Store', url: 'https://apps.apple.com/us/app/id6737406473' },
+          { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.meetstudio.app.adoptpet' }
+        ]
+      },
+      {
+        title: '台灣吃喝玩樂地圖',
+        category: '旅遊導覽地圖',
+        type: 'app',
+        platform: 'iOS / Android',
+        desc: '支持全球十種語言切換，讓歐美旅客和日韓旅客輕鬆探索台灣，整合全台景點、活動與餐廳，支援附近、想去清單、旅行足跡與地圖導航。',
+        bgStyle: 'background: linear-gradient(135deg, #BFD3EA 0%, #DFD3E8 52%, #F1D3DE 100%);',
+        artHTML: `
+          <svg viewBox="0 0 360 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(18, 26)">
+              <rect x="0" y="0" width="38" height="38" rx="10" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="1.5"/>
+              <ellipse cx="19" cy="20" rx="8" ry="14" fill="#22C55E" transform="rotate(18 19 20)"/>
+              <text x="46" y="18" fill="#1E293B" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="14">TAIWAN TRAVEL MAP</text>
+              <text x="46" y="32" fill="#E11D48" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="7.5">EXPLORE TAIWAN LIKE A LOCAL</text>
+              <rect x="0" y="54" width="54" height="16" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1"/>
+              <text x="27" y="65" text-anchor="middle" fill="#1E293B" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="6.5">Hidden Gems</text>
+              <rect x="58" y="54" width="52" height="16" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1"/>
+              <text x="84" y="65" text-anchor="middle" fill="#1E293B" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="6.5">Live Events</text>
+              <rect x="114" y="54" width="56" height="16" rx="8" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1"/>
+              <text x="142" y="65" text-anchor="middle" fill="#1E293B" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="6.5">Historic Cafes</text>
+              <text x="0" y="92" fill="#475569" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="6.8">Available in 11 Languages • Nationwide Guide</text>
+            </g>
+            <g transform="translate(274, 34)">
+              <rect x="0" y="0" width="76" height="175" rx="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+              <rect x="8" y="24" width="60" height="40" rx="6" fill="#38BDF8"/>
+              <rect x="8" y="70" width="60" height="40" rx="6" fill="#FDBA74"/>
+              <rect x="8" y="116" width="60" height="40" rx="6" fill="#818CF8"/>
+            </g>
+            <g transform="translate(206, 48)">
+              <rect x="0" y="0" width="84" height="168" rx="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+              <rect x="4" y="4" width="76" height="84" rx="12" fill="url(#taipingGrad)"/>
+              <defs>
+                <linearGradient id="taipingGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="60%" stop-color="#FDE68A"/>
+                  <stop offset="100%" stop-color="#065F46"/>
+                </linearGradient>
+              </defs>
+              <text x="10" y="102" fill="#1E293B" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="7.5">Taiping Mountain</text>
+              <text x="10" y="112" fill="#1E293B" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="7.5">National Forest</text>
+              <circle cx="70" cy="100" r="7" fill="#F43F5E"/>
+            </g>
+          </svg>
+        `,
+        links: [
+          { label: 'App Store', url: 'https://apps.apple.com/us/app/taiwan-eat-and-play-map/id6446348643' },
+          { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.meetstudio.event' }
+        ]
+      },
+      {
+        title: '星際毛毛',
+        category: '寵物健康管理',
+        type: 'app',
+        platform: 'iOS / Android',
+        desc: '以 Riverpod 與 Freezed 打造並串接台灣寵物醫院系統，支援飲食、體重與健康病歷追蹤，並整合 Firebase 認證與推播服務。',
+        bgStyle: 'background: linear-gradient(135deg, #4ADE80 0%, #34D399 100%);',
+        artHTML: `
+          <svg viewBox="0 0 360 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <text x="64" y="28" text-anchor="middle" fill="#FFFFFF" stroke="#065F46" stroke-width="2.5" paint-order="stroke" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="9">身體狀況一目瞭然</text>
+            <rect x="20" y="38" width="88" height="172" rx="14" fill="#F5E6D3" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="30" y="62" fill="#451A03" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="11">3.3 kg</text>
+            <path d="M 30 92 L 48 90 L 66 86 L 84 89 L 98 82" fill="none" stroke="#92400E" stroke-width="1.8"/>
+            <text x="30" y="132" fill="#451A03" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="11">152.0 cc</text>
+            <path d="M 30 162 L 48 156 L 66 164 L 84 154 L 98 158" fill="none" stroke="#92400E" stroke-width="1.8"/>
+            <text x="180" y="28" text-anchor="middle" fill="#FFFFFF" stroke="#065F46" stroke-width="2.5" paint-order="stroke" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="9">記錄每日狀態</text>
+            <rect x="136" y="38" width="88" height="172" rx="14" fill="#FAF3EB" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="146" y="64" fill="#451A03" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="8">星期一, 8月 17號</text>
+            <rect x="146" y="74" width="68" height="58" rx="6" fill="#FFFFFF"/>
+            <circle cx="180" cy="103" r="6" fill="#F59E0B"/>
+            <text x="296" y="28" text-anchor="middle" fill="#FFFFFF" stroke="#065F46" stroke-width="2.5" paint-order="stroke" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="9">掌握寵物大小事</text>
+            <rect x="252" y="38" width="88" height="172" rx="14" fill="#F5E6D3" stroke="#FFFFFF" stroke-width="2"/>
+            <rect x="260" y="52" width="44" height="56" rx="8" fill="#FB923C"/>
+            <circle cx="282" cy="76" r="11" fill="#FDBA74"/>
+            <rect x="308" y="52" width="24" height="56" rx="8" fill="#FED7AA"/>
+            <rect x="260" y="118" width="34" height="20" rx="5" fill="#FFFFFF"/>
+            <rect x="298" y="118" width="34" height="20" rx="5" fill="#FFFFFF"/>
+            <rect x="260" y="142" width="34" height="20" rx="5" fill="#FFFFFF"/>
+            <rect x="298" y="142" width="34" height="20" rx="5" fill="#FFFFFF"/>
+          </svg>
+        `,
+        links: [
+          { label: 'App Store', url: 'https://apps.apple.com/tw/app/id6740760982' },
+          { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.astroflood.prod' }
+        ]
+      },
+      {
+        title: '問口罩庫存地圖',
+        category: '即時開放資料',
+        type: 'web',
+        platform: 'Android',
+        desc: '於疫情期間快速開發之定位查詢 App，串接開放資料協助全台民眾即時查找鄰近藥局口罩與快篩庫存。',
+        bgStyle: 'background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 100%);',
+        artHTML: `
+          <svg viewBox="0 0 360 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="16" width="98" height="188" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="20" y="16" width="98" height="106" rx="8" fill="#A7F3D0"/>
+            <text x="69" y="42" text-anchor="middle" fill="#1E3A8A" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="8.5">實名制口罩預購</text>
+            <rect x="28" y="52" width="38" height="32" rx="4" fill="#FFFFFF"/>
+            <rect x="72" y="52" width="38" height="32" rx="4" fill="#FEF3C7"/>
+            <text x="42" y="142" fill="#2563EB" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="7.5">搜尋藥局</text>
+            <text x="42" y="164" fill="#2563EB" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="7.5">衛福部最新消息</text>
+            <rect x="131" y="16" width="98" height="188" rx="10" fill="#BAE6FD" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="131" y="16" width="98" height="22" fill="#1D8FE1"/>
+            <text x="156" y="30" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="8">地圖搜尋</text>
+            <path d="M 182 54 L 194 74 L 190 120 L 174 146 L 166 122 L 170 76 Z" fill="#FEF08A" stroke="#CA8A04" stroke-width="1"/>
+            <circle cx="184" cy="72" r="4.5" fill="#EF4444"/>
+            <circle cx="176" cy="96" r="4.5" fill="#EF4444"/>
+            <circle cx="186" cy="112" r="4.5" fill="#EF4444"/>
+            <circle cx="174" cy="130" r="4.5" fill="#EF4444"/>
+            <rect x="242" y="16" width="98" height="188" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="242" y="16" width="98" height="22" fill="#1D8FE1"/>
+            <text x="266" y="30" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="800" font-size="8">找藥局</text>
+            <rect x="248" y="44" width="86" height="14" rx="4" fill="#F1F5F9"/>
+            <text x="250" y="72" fill="#1E293B" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="6.5">喬寶藥局</text>
+            <rect x="308" y="63" width="26" height="13" rx="3" fill="#10B981"/>
+            <text x="250" y="98" fill="#1E293B" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="6.5">俊德藥局</text>
+            <rect x="308" y="89" width="26" height="13" rx="3" fill="#10B981"/>
+            <text x="250" y="124" fill="#1E293B" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="6.5">承泰藥局</text>
+            <rect x="308" y="115" width="26" height="13" rx="3" fill="#10B981"/>
+            <text x="250" y="150" fill="#1E293B" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="6.5">和平大藥局</text>
+            <rect x="308" y="141" width="26" height="13" rx="3" fill="#10B981"/>
+          </svg>
+        `,
+        links: [
+          { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=tw.goodjob.askfacemaskapp&pli=1' }
+        ]
+      },
+      {
+        title: '醫療病患狀態通知平台',
+        category: '臨床醫療系統',
+        type: 'app',
+        platform: 'iOS',
+        desc: '協助長庚紀念醫院建置醫師專用查詢與即時通知平台，提升臨床端即時資訊掌握效率。',
+        bgStyle: 'background: linear-gradient(135deg, #CCFBF1 0%, #E0F2FE 100%);',
+        artHTML: `
+          <svg viewBox="0 0 360 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="14" width="76" height="192" rx="10" fill="url(#ctptsGrad)"/>
+            <defs>
+              <linearGradient id="ctptsGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6EE7B7"/>
+                <stop offset="100%" stop-color="#38BDF8"/>
+              </linearGradient>
+            </defs>
+            <circle cx="54" cy="44" r="10" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M 54 39 L 54 49 M 49 44 L 59 44" stroke="#FFFFFF" stroke-width="2.5"/>
+            <text x="54" y="106" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="16">CTPTS</text>
+            <path d="M 20 144 L 36 144 L 41 132 L 47 156 L 53 138 L 58 144 L 88 144" fill="none" stroke="#FDE047" stroke-width="1.8"/>
+            <circle cx="54" cy="176" r="10" fill="none" stroke="#FDE047" stroke-width="2"/>
+            <text x="54" y="179" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="6">100%</text>
+            <rect x="100" y="14" width="76" height="192" rx="10" fill="#7DD3FC"/>
+            <rect x="100" y="14" width="76" height="20" fill="#6EE7B7"/>
+            <rect x="104" y="38" width="68" height="58" rx="4" fill="#FFFFFF"/>
+            <text x="138" y="49" text-anchor="middle" fill="#1E293B" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="7">December</text>
+            <circle cx="144" cy="62" r="4" fill="#2563EB"/>
+            <rect x="184" y="14" width="76" height="192" rx="10" fill="#F1F5F9"/>
+            <rect x="184" y="14" width="76" height="20" fill="#6EE7B7"/>
+            <circle cx="212" cy="108" r="8" fill="#FDA4AF"/>
+            <text x="212" y="111" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="7">1</text>
+            <circle cx="232" cy="108" r="8" fill="#86EFAC"/>
+            <text x="232" y="111" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="7">6</text>
+            <rect x="190" y="124" width="64" height="36" rx="5" fill="#FFFFFF"/>
+            <rect x="268" y="14" width="76" height="192" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+            <rect x="268" y="14" width="76" height="20" fill="#6EE7B7"/>
+            <rect x="273" y="42" width="66" height="22" rx="4" fill="#E0F2FE"/>
+            <rect x="273" y="70" width="66" height="22" rx="4" fill="#E0F2FE"/>
+            <rect x="273" y="98" width="66" height="22" rx="4" fill="#E0F2FE"/>
+            <rect x="273" y="126" width="66" height="22" rx="4" fill="#E0F2FE"/>
+            <rect x="273" y="154" width="66" height="22" rx="4" fill="#E0F2FE"/>
+          </svg>
+        `,
+        links: [
+          { label: 'App Store', url: 'https://apps.apple.com/tw/app/ctpts/id1603941821' }
+        ]
+      }
+    ];
+
+    const portfolioGrid = document.getElementById('portfolio-grid');
+    const filterButtons = document.querySelectorAll('.pf-filter-btn');
+
+    function renderPortfolio(filter = 'all') {
+      if (!portfolioGrid) return;
+      const filtered = filter === 'all'
+        ? portfolioItems
+        : portfolioItems.filter(item => item.type === filter);
+
+      portfolioGrid.innerHTML = filtered.map(item => `
+        <article class="group bg-[#FAF9F6] hover:bg-white rounded-3xl border border-ink/8 hover:border-ink/15 p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+          <div>
+            <!-- 柔和光學底色視覺預覽框 -->
+            <div class="w-full h-44 rounded-2xl overflow-hidden mb-4 border border-white shadow-2xs relative" style="${item.bgStyle}">
+              <div class="w-full h-full transition-transform duration-500 group-hover:scale-105">
+                ${item.artHTML}
+              </div>
+            </div>
+
+            <!-- 雙標籤膠囊 -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-2.5 px-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-ink/80 text-[11px] font-bold">
+                ${item.category}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#E8F1FA] text-navy text-[11px] font-bold">
+                ${item.platform}
+              </span>
+            </div>
+
+            <!-- 標題與完整描述 -->
+            <div class="px-1">
+              <h3 class="text-base sm:text-lg font-black text-ink tracking-tight mb-1.5 group-hover:text-navy transition-colors">
+                ${item.title}
+              </h3>
+              <p class="text-xs text-slateText leading-relaxed">
+                ${item.desc}
+              </p>
+            </div>
+          </div>
+
+          <!-- 底部下載 / 瀏覽連結列 -->
+          <div class="mt-4 pt-3 px-1 border-t border-ink/8 flex flex-wrap items-center gap-4">
+            ${item.links.map(link => `
+              <a href="${link.url}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 text-xs font-extrabold text-navy hover:text-blue-600 transition-colors">
+                <span>${link.label}</span>
+                <span class="text-[11px]">↗</span>
+              </a>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderPortfolio('all');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filterVal = btn.getAttribute('data-filter');
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-ink', 'text-white', 'font-bold');
+          b.classList.add('bg-warmBg', 'text-slateText', 'font-semibold');
+        });
+        btn.classList.remove('bg-warmBg', 'text-slateText', 'font-semibold');
+        btn.classList.add('bg-ink', 'text-white', 'font-bold');
+        renderPortfolio(filterVal);
+      });
+    });
+
+    // =========================================================================
+    // 4. 滾動淡入 & 卡片滑鼠跟隨高光互動
     // =========================================================================
     const revealEls = document.querySelectorAll('.reveal-up');
-    const obs = new IntersectionObserver((entries) => {
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => obs.observe(el));
+    }, { threshold: 0.08 });
 
-    window.chooseServiceAndScroll = function(service) {
-      const emailLink = document.getElementById('contact-email');
-      emailLink.href = `mailto:himydream.studio0220@gmail.com?subject=${encodeURIComponent('專案諮詢：' + service)}`;
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    };
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    document.querySelectorAll('.arch-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // =========================================================================
+    // 5. 極簡聯繫卡片互動：選擇服務自動帶入主旨、滑鼠高光、一鍵複製信箱
+    // =========================================================================
+    const contactCard = document.getElementById('contact-glass-card');
+    if (contactCard) {
+      contactCard.addEventListener('mousemove', (e) => {
+        const rect = contactCard.getBoundingClientRect();
+        contactCard.style.setProperty('--cx', `${e.clientX - rect.left}px`);
+        contactCard.style.setProperty('--cy', `${e.clientY - rect.top}px`);
+      });
+    }
+
+    function chooseServiceAndScroll(serviceLabel) {
+      const bar = document.getElementById('selected-inquiry-bar');
+      const textEl = document.getElementById('selected-inquiry-text');
+      const mailBtn = document.getElementById('mailto-cta-btn');
+      if (bar && textEl && mailBtn) {
+        textEl.textContent = serviceLabel;
+        bar.classList.remove('hidden');
+        const subject = encodeURIComponent(`專案諮詢：${serviceLabel} - Himydream studio`);
+        const body = encodeURIComponent(`您好，我想諮詢「${serviceLabel}」相關開發與報價評估：\n\n1. 聯絡人／公司名稱：\n2. 預計上線時程：\n3. 需求簡述：\n`);
+        mailBtn.href = `mailto:himydream.studio0220@gmail.com?subject=${subject}&body=${body}`;
+      }
+      const contactSection = document.getElementById('contact');
+      if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearInquiryTopic() {
+      const bar = document.getElementById('selected-inquiry-bar');
+      const mailBtn = document.getElementById('mailto-cta-btn');
+      if (bar) bar.classList.add('hidden');
+      if (mailBtn) {
+        mailBtn.href = 'mailto:himydream.studio0220@gmail.com?subject=%E5%B0%88%E6%A1%88%E8%AB%AE%E8%A9%A2%E8%88%87%E8%A9%95%E4%BC%B0%20-%20Himydream%20studio';
+      }
+    }
+
+    function copyStudioEmail() {
+      const email = 'himydream.studio0220@gmail.com';
+      const labelEl = document.getElementById('email-copy-text');
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        if (labelEl) {
+          labelEl.textContent = '已複製信箱：himydream.studio0220@gmail.com ✓';
+          setTimeout(() => {
+            labelEl.textContent = email;
+          }, 2200);
+        }
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempInput);
+    }
   </script>
 </body>
+
 </html>
